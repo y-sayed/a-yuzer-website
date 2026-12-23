@@ -1,0 +1,374 @@
+---
+// The header shown at the top of every page: logo, main menu,
+// the Videos panel (levels and their topics) and the phone menu.
+import { site, nav } from '../data/site';
+import levels from '../data/levels.json';
+
+// The address of the page being built, without a trailing slash, e.g. "/videos/gcse".
+const path = Astro.url.pathname.replace(/\/$/, '') || '/';
+
+// Levels in the order set in levels.json.
+const sortedLevels = [...levels].sort((a, b) => a.order - b.order);
+
+// Is this menu item the page we're on (or a page inside it)?
+function isCurrent(href: string) {
+  if (href === '/') return path === '/';
+  return path === href || path.startsWith(href + '/');
+}
+---
+
+
+<header class="site-header">
+  <div class="container header-inner">
+    <a href="/" class="brand">
+      <span class="brand-name">{site.name}</span>
+    </a>
+
+    {/* Only shown on phones. aria-expanded tells screen readers if the menu is open. */}
+    <button class="menu-toggle" type="button" aria-expanded="false" aria-controls="site-nav">
+      <span class="visually-hidden">Menu</span>
+      <span class="bars" aria-hidden="true"><span></span><span></span><span></span></span>
+    </button>
+
+    <nav id="site-nav" class="site-nav" aria-label="Main">
+      <ul class="nav-list">
+        {nav.map((item) =>
+          item.href === '/videos' ? (
+            /* If the item is the Videos tab, then build the large panel with Levels and Topics*/
+            <li class="has-panel">
+              <button
+                class:list={['nav-link', 'panel-toggle', { 'is-current': isCurrent(item.href) }]}
+                type="button"
+                aria-expanded="false"
+                aria-controls="videos-panel"
+              >
+                {item.label}
+                <svg class="chevron" viewBox="0 0 12 12" width="12" height="12" aria-hidden="true">
+                  <path d="M2 4l4 4 4-4" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" />
+                </svg>
+              </button>
+
+              <div id="videos-panel" class="videos-panel">
+                <ul class="panel-grid">
+                  {sortedLevels.map((level) => (
+                    <li>
+                      <a class="level-link" href={`/videos/${level.id}`}>{level.name}</a>
+                      <ul class="topic-list">
+                        {level.topics.map((topic) => (
+                          <li><a href={`/videos/${level.id}/${topic.id}`}>{topic.name}</a></li>
+                        ))}
+                      </ul>
+                    </li>
+                  ))}
+                </ul>
+                <a class="all-videos" href="/videos">All Videos →</a>
+              </div>
+            </li>
+          ) : (
+            /* Otherwise, create a plain link for the other header items */
+            <li>
+              <a class="nav-link" href={item.href} aria-current={isCurrent(item.href) ? 'page' : undefined}>
+                {item.label}
+              </a>
+            </li>
+          )
+        )}
+      </ul>
+    </nav>
+  </div>
+</header>
+
+
+<script>
+  // Runs in the visitor's browser. Opens and closes the phone menu and the Videos panel.
+  const menuButton = document.querySelector('.menu-toggle') as HTMLButtonElement;
+  const panelButton = document.querySelector('.panel-toggle') as HTMLButtonElement;
+
+  const isOpen = (button: HTMLButtonElement) => button.getAttribute('aria-expanded') === 'true';
+
+  function setOpen(button: HTMLButtonElement, open: boolean) {
+    button.setAttribute('aria-expanded', String(open));
+    // Stop the page behind the phone menu from scrolling while it's open.
+    if (button === menuButton) document.body.classList.toggle('menu-open', open);
+  }
+
+  menuButton.addEventListener('click', () => setOpen(menuButton, !isOpen(menuButton)));
+  panelButton.addEventListener('click', () => setOpen(panelButton, !isOpen(panelButton)));
+
+  // Clicking anywhere outside the Videos panel closes it.
+  document.addEventListener('click', (event) => {
+    if (!panelButton.parentElement!.contains(event.target as Node)) setOpen(panelButton, false);
+  });
+
+  // Esc closes whatever is open and puts keyboard focus back on its button.
+  document.addEventListener('keydown', (event) => {
+    if (event.key !== 'Escape') return;
+    if (isOpen(panelButton)) {
+      setOpen(panelButton, false);
+      panelButton.focus();
+    } 
+    else if (isOpen(menuButton)) {
+      setOpen(menuButton, false);
+      menuButton.focus();
+    }
+  });
+</script>
+
+
+<style>
+  /* ---------- Shared (phone and desktop) ---------- */
+  .site-header {
+    position: sticky; /* stays at the top while scrolling */
+    top: 0;
+    z-index: 50;
+    background: var(--bg);
+    border-bottom: 1px solid var(--border);
+  }
+
+  .header-inner {
+    position: relative;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    height: var(--header-height);
+  }
+
+  .brand {
+    display: flex;
+    align-items: center;
+    gap: var(--space-2);
+    text-decoration: none;
+  }
+
+  .brand :global(img) {
+    width: auto;
+    height: 44px;
+  }
+
+  .brand-name {
+    font-family: var(--font-heading);
+    font-size: 2.0rem;
+    line-height: 1;
+  }
+
+  ul {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+  }
+
+  .nav-link {
+    display: inline-flex;
+    align-items: center;
+    gap: var(--space-2);
+    padding: var(--space-2) var(--space-4);
+    border: 0;
+    border-radius: var(--radius-pill);
+    background: none;
+    color: var(--text);
+    font: inherit;
+    font-weight: 700;
+    text-decoration: none;
+    cursor: pointer;
+  }
+
+  .nav-link:hover,
+  .panel-toggle[aria-expanded='true'] {
+    background: var(--bg-tint);
+  }
+
+  /* The page you're on gets a turquoise underline. */
+  .nav-link[aria-current='page'],
+  .nav-link.is-current {
+    text-decoration: underline;
+    text-decoration-color: var(--accent-2);
+    text-decoration-thickness: 3px;
+    text-underline-offset: 6px;
+  }
+
+  .chevron {
+    flex-shrink: 0;
+    overflow: visible;
+    transition: transform 0.2s;
+  }
+
+  .panel-toggle[aria-expanded='true'] .chevron {
+    transform: rotate(180deg);
+  }
+
+  /* The Videos panel is hidden until its button says it's open. */
+  .videos-panel {
+    display: none;
+  }
+
+  .panel-toggle[aria-expanded='true'] + .videos-panel {
+    display: block;
+  }
+
+  .level-link {
+    font-weight: 700;
+    text-decoration: none;
+  }
+
+  .level-link:hover,
+  .topic-list a:hover,
+  .all-videos:hover {
+    text-decoration: underline;
+    text-decoration-color: var(--accent-2);
+  }
+
+  .topic-list a,
+  .all-videos {
+    text-decoration: none;
+  }
+
+  .all-videos {
+    display: inline-block;
+    margin-top: var(--space-6);
+    font-weight: 700;
+  }
+
+  /* ---------- Phones and small tablets ---------- */
+  @media (max-width: 899px) {
+    .menu-toggle {
+      display: grid;
+      place-items: center;
+      width: 44px;
+      height: 44px;
+      border: 0;
+      border-radius: var(--radius-sm);
+      background: none;
+      color: var(--text);
+      cursor: pointer;
+    }
+
+    /* Three bars that turn into an X when open. */
+    .bars {
+      display: grid;
+      gap: 5px;
+      width: 24px;
+    }
+
+    .bars span {
+      height: 2px;
+      border-radius: 2px;
+      background: currentColor;
+      transition: transform 0.2s, opacity 0.2s;
+    }
+
+    .menu-toggle[aria-expanded='true'] .bars span:nth-child(1) {
+      transform: translateY(7px) rotate(45deg);
+    }
+    .menu-toggle[aria-expanded='true'] .bars span:nth-child(2) {
+      opacity: 0;
+    }
+    .menu-toggle[aria-expanded='true'] .bars span:nth-child(3) {
+      transform: translateY(-7px) rotate(-45deg);
+    }
+
+    /* The menu fills the screen below the header when open. */
+    .site-nav {
+      display: none;
+      position: fixed;
+      inset: var(--header-height) 0 0 0;
+      overflow-y: auto;
+      padding: var(--space-4) var(--space-6) var(--space-12);
+      background: var(--bg);
+    }
+
+    .menu-toggle[aria-expanded='true'] ~ .site-nav {
+      display: block;
+    }
+
+    .nav-list > li + li {
+      border-top: 1px solid var(--border);
+    }
+
+    .nav-link {
+      width: 100%;
+      justify-content: space-between;
+      padding: var(--space-4);
+      border-radius: var(--radius-sm);
+      font-size: var(--text-lg);
+    }
+
+    /* On phones the panel lists Levels only; each Level page then shows its Topics. */
+    .videos-panel {
+      padding: 0 var(--space-4) var(--space-4);
+    }
+
+    .panel-grid {
+      display: grid;
+      gap: var(--space-3);
+    }
+
+    .topic-list {
+      display: none;
+    }
+
+    .all-videos {
+      margin-top: var(--space-4);
+    }
+
+    :global(body.menu-open) {
+      overflow: hidden;
+    }
+  }
+
+  /* ---------- Laptops and desktops ---------- */
+  @media (min-width: 900px) {
+    .menu-toggle {
+      display: none;
+    }
+
+    .site-nav,
+    .nav-list,
+    .nav-list > li {
+      height: 100%;
+    }
+
+    .nav-list {
+      display: flex;
+      gap: var(--space-1);
+    }
+
+    .nav-list > li {
+      display: flex;
+      align-items: center;
+    }
+
+    /* The panel drops down below the header, full width. */
+    .videos-panel {
+      position: absolute;
+      top: 100%;
+      left: 0;
+      right: 0;
+      padding: var(--space-8);
+      background: var(--bg);
+      border: 1px solid var(--border);
+      border-radius: 0 0 var(--radius-lg) var(--radius-lg);
+      box-shadow: var(--shadow-lg);
+    }
+
+    /* Mouse users can just hover. */
+    @media (hover: hover) {
+      .has-panel:hover > .videos-panel {
+        display: block;
+      }
+    }
+
+    .panel-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(11rem, 1fr));
+      gap: var(--space-6) var(--space-8);
+    }
+
+    .topic-list {
+      display: grid;
+      gap: var(--space-1);
+      margin-top: var(--space-2);
+      font-size: var(--text-sm);
+      color: var(--text-muted);
+    }
+  }
+</style>
