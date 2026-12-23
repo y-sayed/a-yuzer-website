@@ -1,0 +1,64 @@
+/*
+  Design tokens: the brand's colours, fonts and spacing in one place.
+  Change a value here and every page that uses it updates.
+*/
+
+:root {
+  /* ---------- Brand colours ---------- */
+  --colour-navy: #1c448f;        /* Dark Shade: text, headings, dark sections */
+  --colour-blue: #29abe2;        /* Shirt Colour: main accent */
+  --colour-sky: #54c2ef;         /* Banner Colour 2 */
+  --colour-ice: #c0e7f2;         /* Banner Colour 1: soft backgrounds */
+  --colour-turquoise: #11d1b7;   /* Highlights */
+  --colour-white: #ffffff;
+  --colour-mist: #f3fafd;        /* Very light page background */
+
+  /* ---------- What each colour is used for ---------- */
+  /* Pages use these names, so swapping a colour is a one-line change. */
+  --bg: var(--colour-white);
+  --bg-soft: var(--colour-mist);
+  --bg-tint: var(--colour-ice);
+  --text: var(--colour-navy);
+  --text-muted: #3d5a80;
+  --accent: var(--colour-blue);
+  --accent-2: var(--colour-turquoise);
+  --border: #d6eaf3;
+  --focus: var(--colour-turquoise);
+
+  /* ---------- Fonts ---------- */
+  /* Try a heading font: swap the first name for --font-caveat,
+     --font-patrick-hand, --font-kalam or --font-shantell. */
+  --font-heading: var(--font-patrick-hand);
+  --font-body: var(--font-atkinson);
+
+  /* Text sizes grow smoothly between phone and desktop widths. */
+  --text-sm: 0.875rem;
+  --text-base: 1.0625rem;
+  --text-lg: clamp(1.15rem, 1rem + 0.5vw, 1.35rem);
+  --text-xl: clamp(1.6rem, 1.2rem + 1.5vw, 2.25rem);
+  --text-2xl: clamp(2.4rem, 1.6rem + 3vw, 4rem);
+  --text-hero: clamp(3.5rem, 2rem + 7vw, 7.5rem);
+
+  /* ---------- Spacing ---------- */
+  --space-1: 0.25rem;
+  --space-2: 0.5rem;
+  --space-3: 0.75rem;
+  --space-4: 1rem;
+  --space-6: 1.5rem;
+  --space-8: 2rem;
+  --space-12: 3rem;
+  --space-16: 4rem;
+  --space-24: 6rem;
+
+  /* ---------- Shapes and effects ---------- */
+  --radius-sm: 0.5rem;
+  --radius: 1rem;
+  --radius-lg: 1.75rem;
+  --radius-pill: 999px;
+  --shadow: 0 2px 6px rgb(9 51 107 / 0.08), 0 8px 24px rgb(9 51 107 / 0.08);
+  --shadow-lg: 0 4px 12px rgb(9 51 107 / 0.1), 0 16px 40px rgb(9 51 107 / 0.12);
+
+  /* ---------- Layout ---------- */
+  --content-width: 72rem;
+  --header-height: 4.5rem;
+}

@@ -28,3 +28,6 @@ worker-configuration.d.ts
 
 # Cloudflare build output and local dev data
 .cloudflare/
+
+# Raw brand files (kept locally, not in the repo)
+brand/

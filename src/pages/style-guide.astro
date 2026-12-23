@@ -1,0 +1,147 @@
+---
+// A living style guide: every colour and heading font on one page,
+// so design choices can be compared side by side.
+import BaseLayout from '../layouts/BaseLayout.astro';
+import { Image } from 'astro:assets';
+import yuzer from '../assets/mascot/yuzer.png';
+import yuzerUnsure from '../assets/mascot/yuzer-unsure.png';
+import yuzerParty from '../assets/mascot/yuzer-party.png';
+import yuzerHeadphones from '../assets/mascot/yuzer-headphones.png';
+
+const colours = [
+  { name: 'Navy (Dark Shade)', variable: '--colour-navy', hex: '#09336b', text: 'white' },
+  { name: 'Blue (Shirt)', variable: '--colour-blue', hex: '#29abe2', text: 'navy' },
+  { name: 'Sky (Banner 2)', variable: '--colour-sky', hex: '#54c2ef', text: 'navy' },
+  { name: 'Ice (Banner 1)', variable: '--colour-ice', hex: '#c0e7f2', text: 'navy' },
+  { name: 'Turquoise', variable: '--colour-turquoise', hex: '#11d1b7', text: 'navy' },
+  { name: 'Mist', variable: '--colour-mist', hex: '#f3fafd', text: 'navy' },
+];
+
+const headingFonts = [
+  { name: 'Caveat', variable: '--font-caveat' },
+  { name: 'Patrick Hand', variable: '--font-patrick-hand' },
+  { name: 'Kalam', variable: '--font-kalam' },
+  { name: 'Shantell Sans', variable: '--font-shantell' },
+];
+
+const mascots = [
+  { src: yuzer, alt: 'A Yuzer, smiling', label: 'yuzer.png' },
+  { src: yuzerUnsure, alt: 'A Yuzer, looking unsure', label: 'yuzer-unsure.png' },
+  { src: yuzerParty, alt: 'A Yuzer in a party hat', label: 'yuzer-party.png' },
+  { src: yuzerHeadphones, alt: 'A Yuzer wearing headphones', label: 'yuzer-headphones.png' },
+];
+---
+
+<BaseLayout title="Style guide" noindex>
+  <div class="container guide">
+    <h1>Style guide</h1>
+    <p>Every brand colour, font and mascot in one place.</p>
+
+    <h2>Colours</h2>
+    <div class="swatches">
+      {colours.map((c) => (
+        <div class="swatch" style={`background: var(${c.variable}); color: var(--colour-${c.text});`}>
+          <strong>{c.name}</strong>
+          <code>{c.hex}</code>
+          <code>{c.variable}</code>
+        </div>
+      ))}
+    </div>
+
+    <h2>Heading fonts</h2>
+    <p>Change <code>--font-heading</code> in <code>src/styles/tokens.css</code> to pick one.</p>
+    <div class="fonts">
+      {headingFonts.map((f) => (
+        <div class="font-card">
+          <p class="font-name">{f.name}</p>
+          <p class="font-sample" style={`font-family: var(${f.variable});`}>
+            It's all about the Y
+          </p>
+          <p class="font-sample small" style={`font-family: var(${f.variable});`}>
+            Solve for x: 2x + 3 = 11
+          </p>
+        </div>
+      ))}
+    </div>
+
+    <h2>Body text</h2>
+    <p class="body-sample">
+      Atkinson Hyperlegible Next was designed to be easy to read, with letters like I, l and 1
+      that are hard to confuse, which helps in maths. <strong>Bold looks like this.</strong>
+    </p>
+
+    <h2>Mascots</h2>
+    <div class="mascots">
+      {mascots.map((m) => (
+        <figure>
+          <Image src={m.src} alt={m.alt} height={220} />
+          <figcaption><code>{m.label}</code></figcaption>
+        </figure>
+      ))}
+    </div>
+  </div>
+</BaseLayout>
+
+<style>
+  .guide {
+    padding-block: var(--space-12);
+  }
+  h2 {
+    margin-top: var(--space-12);
+  }
+  .swatches {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(10rem, 1fr));
+    gap: var(--space-4);
+  }
+  .swatch {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-1);
+    min-height: 8rem;
+    padding: var(--space-4);
+    border-radius: var(--radius);
+    border: 1px solid var(--border);
+    justify-content: flex-end;
+  }
+  .fonts {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(16rem, 1fr));
+    gap: var(--space-4);
+  }
+  .font-card {
+    padding: var(--space-6);
+    border-radius: var(--radius);
+    background: var(--bg-soft);
+    border: 1px solid var(--border);
+  }
+  .font-name {
+    font-size: var(--text-sm);
+    color: var(--text-muted);
+  }
+  .font-sample {
+    font-size: var(--text-xl);
+    line-height: 1.2;
+  }
+  .font-sample.small {
+    font-size: var(--text-lg);
+    margin: 0;
+  }
+  .body-sample {
+    max-width: 40rem;
+  }
+  .mascots {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--space-8);
+    align-items: flex-end;
+  }
+  figure {
+    margin: 0;
+    text-align: center;
+  }
+  figure :global(img) {
+    width: auto;
+    height: 220px;
+  }
+</style>

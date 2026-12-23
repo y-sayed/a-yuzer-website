@@ -1,0 +1,85 @@
+[
+  {
+    "id": "ks3",
+    "name": "KS3 Maths",
+    "order": 1,
+    "topics": [
+      { "id": "number", "name": "Number" },
+      { "id": "algebra", "name": "Algebra" },
+      { "id": "ratio-proportion", "name": "Ratio & Proportion" },
+      { "id": "geometry", "name": "Geometry & Measures" },
+      { "id": "probability", "name": "Probability" },
+      { "id": "statistics", "name": "Statistics" }
+    ]
+  },
+  {
+    "id": "gcse",
+    "name": "GCSE Maths",
+    "order": 2,
+    "topics": [
+      { "id": "number", "name": "Number" },
+      { "id": "algebra", "name": "Algebra" },
+      { "id": "ratio-proportion", "name": "Ratio, Proportion & Rates of Change" },
+      { "id": "geometry", "name": "Geometry & Measures" },
+      { "id": "probability", "name": "Probability" },
+      { "id": "statistics", "name": "Statistics" }
+    ]
+  },
+  {
+    "id": "gcse-further",
+    "name": "GCSE Further Maths",
+    "order": 3,
+    "topics": [
+      { "id": "number", "name": "Number" },
+      { "id": "algebra", "name": "Algebra" },
+      { "id": "coordinate-geometry", "name": "Coordinate Geometry" },
+      { "id": "calculus", "name": "Calculus" },
+      { "id": "matrices", "name": "Matrix Transformations" },
+      { "id": "geometry", "name": "Geometry" }
+    ]
+  },
+  {
+    "id": "a-level",
+    "name": "A-Level Maths",
+    "order": 4,
+    "topics": [
+      { "id": "pure", "name": "Pure" },
+      { "id": "statistics", "name": "Statistics" },
+      { "id": "mechanics", "name": "Mechanics" }
+    ]
+  },
+  {
+    "id": "a-level-further",
+    "name": "A-Level Further Maths",
+    "order": 5,
+    "topics": [
+      { "id": "core-pure", "name": "Core Pure" },
+      { "id": "further-pure", "name": "Further Pure" },
+      { "id": "further-statistics", "name": "Further Statistics" },
+      { "id": "further-mechanics", "name": "Further Mechanics" },
+      { "id": "decision", "name": "Decision Maths" }
+    ]
+  },
+  {
+    "id": "sat",
+    "name": "SAT Math",
+    "order": 6,
+    "topics": [
+      { "id": "algebra", "name": "Algebra" },
+      { "id": "advanced-math", "name": "Advanced Math" },
+      { "id": "data-analysis", "name": "Problem-Solving & Data Analysis" },
+      { "id": "geometry-trigonometry", "name": "Geometry & Trigonometry" }
+    ]
+  },
+  {
+    "id": "computer-science",
+    "name": "Computer Science",
+    "order": 7,
+    "topics": [
+      { "id": "logic", "name": "Logic" },
+      { "id": "binary", "name": "Binary & Number Bases" },
+      { "id": "data-structures", "name": "Data Structures" },
+      { "id": "discrete-maths", "name": "Discrete Maths" }
+    ]
+  }
+]

@@ -1,0 +1,63 @@
+---
+// The shell every page shares: <head>, fonts, SEO tags, header and footer.
+// A page uses it like this:
+//   <BaseLayout title="About" description="...">  ...page content...  </BaseLayout>
+
+import { Font } from 'astro:assets';
+import '../styles/global.css';
+import { site } from '../data/site';
+
+import Footer from '../components/Footer.astro';
+
+interface Props {
+  title?: string;          // shown in the browser tab and search results
+  description?: string;    // the grey text under the title in Google
+  noindex?: boolean;       // true = ask search engines not to list this page
+}
+
+const { title, description = site.description, noindex = false } = Astro.props;
+
+const fullTitle = title ? `${title} | ${site.name}` : `${site.name} | ${site.tagline}`;
+const canonical = new URL(Astro.url.pathname, site.url);
+---
+
+<!doctype html>
+<html lang="en-GB">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{fullTitle}</title>
+    <meta name="description" content={description} />
+    <link rel="canonical" href={canonical} />
+    {noindex && <meta name="robots" content="noindex" />}
+
+    <!-- How the page looks when shared on social media or in messages -->
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content={site.name} />
+    <meta property="og:title" content={fullTitle} />
+    <meta property="og:description" content={description} />
+    <meta property="og:url" content={canonical} />
+    <meta name="twitter:card" content="summary_large_image" />
+
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <link rel="icon" href="/favicon.ico" />
+    <meta name="theme-color" content="#09336b" />
+
+    <Font cssVariable="--font-atkinson" preload />
+    <Font cssVariable="--font-caveat" preload />
+    <Font cssVariable="--font-patrick-hand" />
+    <Font cssVariable="--font-kalam" />
+    <Font cssVariable="--font-shantell" />
+  </head>
+  <body>
+    <a class="skip-link" href="#main">Skip to content</a>
+
+    <!-- Header goes here (step 5) -->
+
+    <main id="main">
+      <slot />
+    </main>
+
+    <Footer />
+  </body>
+</html>
