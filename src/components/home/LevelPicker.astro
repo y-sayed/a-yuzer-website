@@ -1,0 +1,62 @@
+---
+// A row of cards, one per level, so visitors can jump straight to their level.
+import levels from '../../data/levels.json';
+
+const sortedLevels = [...levels].sort((a, b) => a.order - b.order);
+---
+
+<section id="levels" class="section container">
+  <h2 class="section-title">Find your level</h2>
+
+  <ul class="level-grid">
+    {sortedLevels.map((level) => (
+      <li>
+        <a class="level-card" href={`/videos/${level.id}`}>
+          <span class="level-name">{level.name}</span>
+          <span class="level-topics">{level.topics.length} topics →</span>
+        </a>
+      </li>
+    ))}
+  </ul>
+</section>
+
+<style>
+  .level-grid {
+    list-style: none;
+    margin: var(--space-8) 0 0;
+    padding: 0;
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(min(100%, 9.5rem), 1fr));   /* Fit as many columns as possible, each with these dimensions */
+    gap: var(--space-4);
+  }
+
+  .level-card {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-1);
+    height: 100%;
+    padding: var(--space-4) var(--space-6);
+    border: 2px solid var(--border);
+    border-radius: var(--radius);
+    background: var(--bg);
+    text-decoration: none;
+    transition: transform 0.15s, border-color 0.15s, box-shadow 0.15s;
+  }
+
+  .level-card:hover {
+    transform: translateY(-3px);
+    border-color: var(--accent);
+    box-shadow: var(--shadow);
+  }
+
+  .level-name {
+    font-family: var(--font-heading);
+    font-size: var(--text-lg);
+    font-weight: 700;
+  }
+
+  .level-topics {
+    font-size: var(--text-sm);
+    color: var(--text-muted);
+  }
+</style>

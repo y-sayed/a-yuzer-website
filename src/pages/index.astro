@@ -1,27 +1,19 @@
 ---
-// Homepage. The real sections arrive in step 6; for now it uses the new layout.
+// Homepage: built from one component per section, top to bottom.
 import BaseLayout from '../layouts/BaseLayout.astro';
-import { site } from '../data/site';
+import Hero from '../components/home/Hero.astro';
+import LevelPicker from '../components/home/LevelPicker.astro';
+import Featured from '../components/home/Featured.astro';
+import LatestVideos from '../components/home/LatestVideos.astro';
+import Testimonials from '../components/home/Testimonials.astro';
+import SayHi from '../components/home/SayHi.astro';
 ---
 
 <BaseLayout>
-  <section class="soon container">
-    <h1>{site.name}</h1>
-    <p>{site.tagline}!</p>
-    <p class="note">A new website is coming soon...</p>
-  </section>
+  <Hero />
+  <LevelPicker />
+  <Featured />
+  <LatestVideos />
+  <Testimonials />
+  <SayHi />
 </BaseLayout>
-
-<style>
-  .soon {
-    padding-block: var(--space-24);
-    text-align: center;
-  }
-  h1 {
-    font-size: var(--text-hero);
-    color: var(--text);
-  }
-  .note {
-    color: var(--text-muted);
-  }
-</style>

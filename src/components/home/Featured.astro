@@ -1,0 +1,118 @@
+---
+// "Featured": a highlighted video and blog post, with a picture beside them.
+// Placeholder content for now: on Day 3 the video comes from the video library,
+// and in Week 2 the post comes from the blog.
+import { Image } from 'astro:assets';
+import yuzerParty from '../../assets/mascot/yuzer-party.png';
+
+const featured = [
+  {
+    kind: 'Video',
+    title: 'Why does a negative times a negative make a positive?',
+    href: '/videos',
+    note: 'GCSE Maths',
+  },
+  {
+    kind: 'Blog post',
+    title: 'Revision tips for exam season',
+    href: '/blog',
+    note: 'Coming soon',
+  },
+];
+---
+
+<section class="section featured-wrap">
+  <div class="container">
+    <h2 class="section-title">Featured</h2>
+
+    <div class="featured">
+      <ul class="featured-list">
+        {featured.map((item) => (
+          <li>
+            <a class="featured-item" href={item.href}>
+              <span class="kind">{item.kind}</span>
+              <span class="title">{item.title}</span>
+              <span class="tag">{item.note}</span>
+            </a>
+          </li>
+        ))}
+      </ul>
+
+      <div class="featured-picture">
+        <Image src={yuzerParty} alt="" height={260} densities={[1, 2]} />
+      </div>
+    </div>
+  </div>
+</section>
+
+<style>
+  .featured-wrap {
+    background: var(--bg-tint);
+  }
+
+  .featured {
+    display: grid;
+    gap: var(--space-8);
+    align-items: center;
+    margin-top: var(--space-8);
+  }
+
+  .featured-list {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    display: grid;
+    gap: var(--space-4);
+  }
+
+  .featured-item {
+    display: grid;
+    gap: var(--space-2);
+    justify-items: start;
+    padding: var(--space-6);
+    border-radius: var(--radius);
+    background: var(--bg);
+    box-shadow: var(--shadow);
+    text-decoration: none;
+    transition: transform 0.15s;
+  }
+
+  .featured-item:hover {
+    transform: translateY(-3px);
+  }
+
+  .kind {
+    font-size: var(--text-sm);
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.08em;
+    color: var(--text-muted);
+  }
+
+  .title {
+    font-family: var(--font-heading);
+    font-size: var(--text-xl);
+    line-height: 1.15;
+  }
+
+  .featured-picture {
+    display: grid;
+    place-items: center;
+  }
+
+  .featured-picture :global(img) {
+    width: auto;
+    height: 220px;
+  }
+
+  /* Text on the left, picture on the right, on wider screens. */
+  @media (min-width: 760px) {
+    .featured {
+      grid-template-columns: 2fr 1fr;
+    }
+
+    .featured-picture :global(img) {
+      height: 280px;
+    }
+  }
+</style>

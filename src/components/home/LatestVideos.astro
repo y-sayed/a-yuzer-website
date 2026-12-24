@@ -1,0 +1,74 @@
+---
+// "Latest videos…": the three newest videos.
+// Placeholder cards for now. On Day 3 these become real videos from the library.
+const placeholders = [
+  { title: 'Video title goes here', level: 'GCSE Maths' },
+  { title: 'Another great explanation', level: 'A-Level Maths' },
+  { title: 'A quick maths trick', level: 'KS3 Maths' },
+];
+---
+
+<section class="section container">
+  <div class="section-head">
+    <h2>Latest videos…</h2>
+    <a href="/videos">See all videos →</a>
+  </div>
+
+  <ul class="video-grid">
+    {placeholders.map((video) => (
+      <li class="video-card">
+        <div class="thumb">
+          <svg viewBox="0 0 24 24" width="48" height="48" aria-hidden="true">
+            <circle cx="12" cy="12" r="12" fill="currentColor" opacity="0.9" />
+            <path d="M10 8l6 4-6 4z" fill="white" />
+          </svg>
+        </div>
+        <h3>{video.title}</h3>
+        <span class="tag">{video.level}</span>
+      </li>
+    ))}
+  </ul>
+</section>
+
+<style>
+  .section-head {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: baseline;
+    justify-content: space-between;
+    gap: var(--space-2) var(--space-4);
+  }
+
+  .section-head h2 {
+    font-size: var(--text-2xl);
+    color: var(--text);
+  }
+
+  .section-head a {
+    font-weight: 700;
+  }
+
+  .video-grid {
+    list-style: none;
+    margin: var(--space-6) 0 0;
+    padding: 0;
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(min(100%, 18rem), 1fr));
+    gap: var(--space-6);
+  }
+
+  .video-card h3 {
+    margin: var(--space-3) 0 var(--space-2);
+    font-family: var(--font-body);
+    font-size: var(--text-base);
+  }
+
+  .thumb {
+    display: grid;
+    place-items: center;
+    aspect-ratio: 16 / 9; /* keeps the video shape at any width */
+    border-radius: var(--radius);
+    background: linear-gradient(135deg, var(--colour-ice), var(--colour-sky));
+    color: var(--colour-navy);
+  }
+</style>

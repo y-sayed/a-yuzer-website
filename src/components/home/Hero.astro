@@ -1,0 +1,152 @@
+---
+// The big welcome section at the top of the homepage.
+// Later, the ribbons can be swapped for a short looping video of the logo being handwritten.
+import { Image } from 'astro:assets';
+import yuzer from '../../assets/mascot/yuzer.png';
+import { site } from '../../data/site';
+
+// Each ribbon: its path (the curve), colour and thickness.
+const ribbons = [
+  { d: 'M-40 620 C 120 420, 40 260, 180 140 S 300 -40, 260 -60', colour: '--colour-blue', width: 46 },
+  { d: 'M-60 300 C 80 260, 160 360, 140 500 S 220 640, 300 660', colour: '--colour-sky', width: 40 },
+  { d: 'M1260 120 C 1080 140, 1000 40, 940 -40', colour: '--colour-navy', width: 36 },
+  { d: 'M840 660 C 900 480, 1060 520, 1120 400 S 1180 220, 1260 200', colour: '--colour-turquoise', width: 46 },
+  { d: 'M1000 660 C 1040 560, 1140 580, 1260 470', colour: '--colour-blue', width: 34 },
+];
+---
+
+<section class="hero">
+  {/* Decorative ribbons, like the hatched swirls in the sketch. aria-hidden hides them from screen readers. */}
+  <svg class="ribbons" viewBox="0 0 1200 600" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+    {ribbons.map((r) => (
+      <g style={`--ribbon: var(${r.colour}); --width: ${r.width};`}>
+        <path class="band" d={r.d} />
+        <path class="hatch" d={r.d} />
+      </g>
+    ))}
+  </svg>
+
+  <div class="container hero-inner">
+    <Image src={yuzer} alt="" height={200} densities={[1, 2]} class="hero-mascot" />
+
+    <div class="hero-text">
+      <h1 class="hero-title">A <span class="y">Y</span>uzer</h1>
+      <p class="hero-tagline">{site.tagline}</p>
+      <p class="hero-sub">{site.subtagline}</p>
+
+      <div class="hero-actions">
+        <a class="btn btn-primary" href="/videos">Watch the videos</a>
+        <a class="btn btn-secondary" href="#levels">Find your level</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<style>
+  .hero {
+    position: relative;
+    overflow: hidden;
+    background: var(--bg-soft);
+    border-bottom: 1px solid var(--border);
+  }
+
+  /* ---------- Ribbons ---------- */
+  .ribbons {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+  }
+
+  path {
+    fill: none;
+    stroke: var(--ribbon);
+    stroke-width: var(--width);
+    stroke-linecap: round;
+  }
+
+  /* A faint solid band, with short dashes on top for the hand-drawn hatching. */
+  .band {
+    opacity: 0.18;
+  }
+
+  .hatch {
+    stroke-linecap: butt;
+    stroke-dasharray: 2.5 6;
+    opacity: 0.85;
+  }
+
+  /* ---------- Content ---------- */
+  .hero-inner {
+    position: relative; /* sits above the ribbons */
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: var(--space-6);
+    padding-block: var(--space-16) var(--space-24);
+    text-align: center;
+  }
+
+  .hero-inner :global(.hero-mascot) {
+    width: auto;
+    height: 160px;
+    animation: bob 3s ease-in-out infinite;
+  }
+
+  .hero-title {
+    margin: 0;
+    font-size: var(--text-hero);
+    line-height: 1;
+  }
+
+  /* The Y gets a turquoise underline: it's all about the Y. */
+  .y {
+    text-decoration: underline;
+    text-decoration-color: var(--colour-turquoise);
+    text-decoration-thickness: 0.09em;
+    text-underline-offset: 0.08em;
+  }
+
+  .hero-tagline {
+    margin: var(--space-2) 0 0;
+    font-family: var(--font-heading);
+    font-size: var(--text-xl);
+  }
+
+  .hero-sub {
+    color: var(--text-muted);
+    font-size: var(--text-lg);
+  }
+
+  .hero-actions {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: var(--space-3);
+    margin-top: var(--space-4);
+  }
+
+  /* Side by side on wider screens. */
+  @media (min-width: 760px) {
+    .hero-inner {
+      flex-direction: row;
+      justify-content: center;
+      gap: var(--space-12);
+      text-align: left;
+    }
+
+    .hero-inner :global(.hero-mascot) {
+      height: 220px;
+    }
+
+    .hero-actions {
+      justify-content: flex-start;
+    }
+  }
+
+  /* Gentle up-and-down float. Turned off for visitors who prefer less motion (see global.css). */
+  @keyframes bob {
+    0%, 100% { transform: translateY(0); }
+    50% { transform: translateY(-8px); }
+  }
+</style>

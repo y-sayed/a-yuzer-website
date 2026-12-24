@@ -1,0 +1,126 @@
+---
+// "Say Hi!": a short contact form on the homepage.
+import { Image } from 'astro:assets';
+import yuzerHeadphones from '../../assets/mascot/yuzer-headphones.png';
+---
+
+
+<section class="section say-hi-wrap">
+  <div class="container say-hi">
+    <div class="intro">
+      <h2>Say Hi!</h2>
+      <p>…or ask a question! I'll reply as soon as I can!</p>
+      <Image src={yuzerHeadphones} alt="" height={180} densities={[1, 2]} />
+    </div>
+
+    <form class="form" method="post">
+      <div class="field">
+        <label for="hi-name">Name</label>
+        <input id="hi-name" name="name" type="text" autocomplete="name" required maxlength="100" />
+      </div>
+
+      <div class="field">
+        <label for="hi-email">Email</label>
+        <input id="hi-email" name="email" type="email" autocomplete="email" required maxlength="200" />
+      </div>
+
+      <div class="field">
+        <label for="hi-message">Your Message...</label>
+        <textarea id="hi-message" name="message" rows="5" required maxlength="2000"></textarea>
+      </div>
+
+      <button class="btn btn-primary" type="submit">Send ➤</button>
+
+      <p class="privacy">I'll only use your email to reply to you.</p>
+    </form>
+  </div>
+</section>
+
+
+<style>
+  .say-hi-wrap {
+    background: var(--bg-soft);
+  }
+
+  .say-hi {
+    display: grid;
+    gap: var(--space-8);
+  }
+
+  .intro {
+    text-align: center;
+  }
+
+  .intro h2 {
+    font-size: var(--text-2xl);
+  }
+
+  .intro :global(img) {
+    width: auto;
+    height: 150px;
+    margin: var(--space-4) auto 0;
+  }
+
+  /* The form: a white card with the fields stacked */
+  .form {
+    display: grid;
+    gap: var(--space-4);
+    padding: var(--space-8);
+    border-radius: var(--radius-lg);
+    background: var(--bg);
+    box-shadow: var(--shadow);
+  }
+
+  /* Each label sits just above its box */
+  .field {
+    display: grid;
+    gap: var(--space-1);
+  }
+
+  label {
+    font-weight: 700;
+  }
+
+  input,
+  textarea {
+    width: 100%;
+    padding: var(--space-3) var(--space-4);
+    font: inherit;                          /* use the site's font, not the browser's default */
+    color: var(--text);
+    border: 2px solid var(--border);
+    border-radius: var(--radius-sm);
+    background: var(--bg);
+  }
+
+  textarea {
+    resize: vertical;                       /* can be made taller, but not wider */
+    min-height: 8rem;                       /* can't be squashed smaller than roughly 4 lines */
+    max-height: 20rem;                      /* can't be stretched taller than roughly 11 lines */
+  }
+
+  /* Highlight the box you're typing in */
+  input:focus,
+  textarea:focus {
+    border-color: var(--accent);
+  }
+
+  /* Don't stretch the button across the whole card */
+  .form .btn {
+    justify-self: start;
+  }
+
+  .privacy {
+    margin: 0;
+    font-size: var(--text-sm);
+    color: var(--text-muted);
+    font-style: italic;
+  }
+
+  /* Wider screens: intro on the left, form on the right */
+  @media (min-width: 760px) {
+    .say-hi {
+      grid-template-columns: 1fr 2fr;       /* the form gets twice the space */
+      align-items: center;
+    }
+  }
+</style>

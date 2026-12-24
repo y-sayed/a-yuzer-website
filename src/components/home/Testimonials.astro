@@ -1,0 +1,181 @@
+---
+// "Testimonials": positive feedback, shown one at a time in a swipeable row with dots.
+const leftArrow = '⇠';
+const rightArrow = '⇢';
+
+// The reviews [To add a review, copy a line and change it. Each id must be unique]
+const testimonials = [
+  { id: 'one', quote: 'QUOTE 1 GOES HERE', name: 'USERNAME', source: 'TikTok' },
+  { id: 'two', quote: 'QUOTE 2 GOES HERE', name: 'USERNAME', source: 'TikTok' },
+  { id: 'three', quote: 'QUOTE 3 GOES HERE', name: 'USERNAME', source: 'TikTok' },
+  { id: 'four', quote: 'QUOTE 4 GOES HERE', name: 'USERNAME', source: 'YouTube' },
+  { id: 'five', quote: 'QUOTE 5 GOES HERE', name: 'USERNAME', source: 'TikTok' },
+];
+---
+
+
+<section class="section container">
+  <h2 class="section-title">Testimonials</h2>
+
+  {/* The slides: .map() repeats this <li> once for each review in the testimonials list above */}
+  <ul class="track">
+    {testimonials.map((item) => (<li class="slide" id={`t-${item.id}`}>
+                                  <blockquote>
+                                    <p class="quote">“{item.quote}”</p>
+                                  </blockquote>
+                                  <p class="name">~ {item.name} ({item.source})</p>
+                                </li>))}
+  </ul>
+
+  {/* Arrow buttons: arrows either side of the dots */}
+  <div class="controls">
+    <button class="arrow prev" type="button" aria-label="Previous testimonial">{leftArrow}</button>
+
+    {/* The dots: One link per review, each jumping to its slide [Reviews are 1-indexed, hence index + 1] */}
+    <nav class="dots" aria-label="Testimonials">
+      {testimonials.map((item, index) => (<a href={`#t-${item.id}`}>
+                                            <span class="visually-hidden">Testimonial {index + 1}</span>
+                                          </a>))}
+    </nav>
+
+    <button class="arrow next" type="button" aria-label="Next testimonial">{rightArrow}</button>
+  </div>
+</section>
+
+
+<script>
+  // Moves the slides (not the page) when a dot or arrow is clicked,
+  // and fills in the dot for the slide currently showing.
+  const track = document.querySelector('.track') as HTMLElement;
+  const dots = document.querySelectorAll('.dots a');
+  const prevButton = document.querySelector('.arrow.prev') as HTMLButtonElement;
+  const nextButton = document.querySelector('.arrow.next') as HTMLButtonElement;
+
+  // Which slide is showing? Every slide is one track wide, so divide the scroll distance by that width.
+  function currentSlide() {
+    return Math.round(track.scrollLeft / track.clientWidth);
+  }
+
+  // Slide the track sideways to slide number `index` (0 = first).
+  function goTo(index: number) {
+    const last = dots.length - 1;
+    if (index < 0) index = last;   // Before the first? Wrap round to the last
+    if (index > last) index = 0;   // After the last? Wrap round to the first
+    track.scrollTo({ left: index * track.clientWidth });
+  }
+
+  // Dots: stop the link's normal "jump the page" behaviour, then slide instead.
+  dots.forEach((dot, index) => {
+    dot.addEventListener('click', (event) => {
+      event.preventDefault();   // Cancel the page jump
+      goTo(index);
+    });
+  });
+
+  prevButton.addEventListener('click', () => goTo(currentSlide() - 1));
+  nextButton.addEventListener('click', () => goTo(currentSlide() + 1));
+
+  // Fill in the current slide's dot, whenever the track moves (clicks or swipes).
+  function updateDots() {
+    const current = currentSlide();
+    dots.forEach((dot, index) => {
+      dot.setAttribute('aria-current', index === current ? 'true' : 'false');
+    });
+  }
+
+  track.addEventListener('scroll', updateDots);
+  updateDots();
+</script>
+
+
+<style>
+  /* The row of slides, scrolling sideways */
+  .track {
+    display: flex;                   /* slides side by side in a row */
+    overflow-x: auto;                /* the row can scroll left and right */
+    scroll-snap-type: x mandatory;   /* always stop exactly on a slide */
+    scroll-behavior: smooth;         /* glide when a dot is clicked */
+    scrollbar-width: none;           /* hide the scrollbar */
+    list-style: none;                /* no bullet points */
+    padding: 0;
+    margin: var(--space-8) 0 0;
+  }
+
+  /* Each slide fills the whole width of the row */
+  .slide {
+    flex: 0 0 100%;                  /* don't grow (0), don't shrink (0), always 100% wide */
+    scroll-snap-align: center;       /* this is where scrolling stops */
+    padding: var(--space-12) var(--space-6);
+    border-radius: var(--radius-lg);
+    background: var(--bg-soft);
+    text-align: center;
+  }
+
+  /* Remove the browser's default indent on quotes */
+  blockquote {
+    margin: 0;
+  }
+
+  .quote {
+    font-family: var(--font-heading);
+    font-size: var(--text-xl);
+    line-height: 1.3;
+    max-width: 40rem;                /* stop lines getting too long to read */
+    margin: 0 auto var(--space-4);   /* "auto" left and right = centred */
+  }
+
+  .name {
+    margin: 0;
+    color: var(--text-muted);
+    font-weight: 700;
+  }
+
+  /* The row under the slides: ⇠ dots ⇢ */
+  .controls {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: var(--space-4);
+    margin-top: var(--space-6);
+  }
+
+  /* Rounded arrow buttons */
+  .arrow {
+    width: 44px;                     /* 44px is the minimum comfortable size for a finger tap */
+    height: 44px;
+    border: 2px solid var(--colour-navy);
+    border-radius: 45%;
+    background: var(--colour-white);
+    color: var(--colour-navy);
+    font-size: 1.5rem;
+    cursor: pointer;
+  }
+
+  .arrow:hover {
+    background: var(--colour-ice);
+  }
+
+  /* The row of dots, between the arrows */
+  .dots {
+    display: flex;
+    justify-content: center;
+    gap: var(--space-3);
+  }
+
+  /* Each dot: a small circle */
+  .dots a {
+    width: 12px;
+    height: 12px;
+    border-radius: 50%;              /* 50% rounding turns a square into a circle */
+    background: var(--colour-ice);
+  }
+
+  .dots a:hover {
+    background: var(--accent);
+  }
+
+  /* The dot for the slide currently showing */
+  .dots a[aria-current='true'] {
+    background: var(--colour-navy);
+  }
+</style>
