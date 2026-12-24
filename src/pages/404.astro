@@ -1,0 +1,41 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import { Image } from 'astro:assets';
+import yuzerUnsure from '../assets/mascot/yuzer-unsure.png';
+---
+
+<BaseLayout title="404" description="404 error, this page does not seem to exist yet." noindex>
+  <section class="section container error-box">
+    <Image src={yuzerUnsure} alt="" height={200} densities={[1, 2]} />
+    <h1>404 Error<br />Uh Oh!</h1>
+
+    <p>The page you were looking for doesn't seem to exist!</p>
+    <p>Click below to return to the Home Page or to Contact Me about this...</p>
+
+    <div class="buttons-panel">
+        <a class="btn btn-primary" href="/">Return Home</a>
+        <a class="btn btn-primary" href="/contact">Report This</a>
+    </div>
+  </section>
+</BaseLayout>
+
+<style>
+  .buttons-panel {
+    display: flex;
+    flex-wrap: wrap;              /* stack the buttons if the screen is too narrow */
+    justify-content: center;
+    gap: var(--space-4) var(--space-6);   /* space between buttons: rows, then columns */
+    margin-top: var(--space-6);
+  }
+  
+  .error-box {
+    display: grid;
+    justify-items: center;
+    text-align: center;
+  }
+
+  .error-box :global(img) {
+    width: auto;
+    height: 180px;
+  }
+</style>

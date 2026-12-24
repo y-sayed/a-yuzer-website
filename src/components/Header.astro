@@ -36,13 +36,17 @@ function isCurrent(href: string) {
           item.href === '/videos' ? (
             /* If the item is the Videos tab, then build the large panel with Levels and Topics*/
             <li class="has-panel">
+              {/* "Videos" is a link to the videos page. The small arrow next to it opens the panel. */}
+              <a class="nav-link" href={item.href} aria-current={isCurrent(item.href) ? 'page' : undefined}>
+                {item.label}
+              </a>
               <button
-                class:list={['nav-link', 'panel-toggle', { 'is-current': isCurrent(item.href) }]}
+                class="panel-toggle"
                 type="button"
                 aria-expanded="false"
                 aria-controls="videos-panel"
+                aria-label="Show video levels"
               >
-                {item.label}
                 <svg class="chevron" viewBox="0 0 12 12" width="12" height="12" aria-hidden="true">
                   <path d="M2 4l4 4 4-4" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" />
                 </svg>
@@ -172,14 +176,31 @@ function isCurrent(href: string) {
     cursor: pointer;
   }
 
-  .nav-link:hover,
+  .nav-link:hover {
+    background: var(--bg-tint);
+  }
+
+  /* The small arrow button next to "Videos" */
+  .panel-toggle {
+    display: grid;
+    place-items: center;
+    width: 32px;
+    height: 32px;
+    margin-left: calc(-1 * var(--space-3));   /* tuck it close to the word "Videos" */
+    border: 0;
+    border-radius: 50%;
+    background: none;
+    color: var(--text);
+    cursor: pointer;
+  }
+
+  .panel-toggle:hover,
   .panel-toggle[aria-expanded='true'] {
     background: var(--bg-tint);
   }
 
   /* The page you're on gets a turquoise underline. */
-  .nav-link[aria-current='page'],
-  .nav-link.is-current {
+  .nav-link[aria-current='page'] {
     text-decoration: underline;
     text-decoration-color: var(--accent-2);
     text-decoration-thickness: 3px;
@@ -290,6 +311,28 @@ function isCurrent(href: string) {
       padding: var(--space-4);
       border-radius: var(--radius-sm);
       font-size: var(--text-lg);
+    }
+
+    /* "Videos" link and its arrow share one row; the panel drops below them. */
+    .has-panel {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+    }
+
+    .has-panel .nav-link {
+      flex: 1;
+      width: auto;
+    }
+
+    .panel-toggle {
+      width: 44px;
+      height: 44px;
+      margin-left: 0;
+    }
+
+    .has-panel .videos-panel {
+      flex-basis: 100%;
     }
 
     /* On phones the panel lists Levels only; each Level page then shows its Topics. */

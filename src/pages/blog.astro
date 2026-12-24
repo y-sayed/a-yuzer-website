@@ -1,0 +1,27 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import { Image } from 'astro:assets';
+import yuzerParty from '../assets/mascot/yuzer-party.png';
+---
+
+<BaseLayout title="Blog" description="Updates, revision tips and posts from A Yuzer." noindex>
+  <section class="section container coming-soon">
+    <Image src={yuzerParty} alt="" height={200} densities={[1, 2]} />
+    <h1>Blog Coming Soon!</h1>
+    <p>Revision tips, exam season advice and updates are on the way...</p>
+    <a class="btn btn-primary" href="/videos">Watch The Videos In The Meantime</a>
+  </section>
+</BaseLayout>
+
+<style>
+  .coming-soon {
+    display: grid;
+    justify-items: center;
+    text-align: center;
+  }
+
+  .coming-soon :global(img) {
+    width: auto;
+    height: 180px;
+  }
+</style>
