@@ -4,7 +4,7 @@ published: 2020-07-11
 durationSeconds: 162
 youtubeId: "RQP4McnZyBk"
 vertical: false
-levels: ["ks3", "gcse", "a-level"]
+levels: ["ks3", "gcse"]
 topics: ["1-number-arithmetic", "1-algebra", "2-number", "2-algebra"]
 featured: false
 ---

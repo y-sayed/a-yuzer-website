@@ -19,7 +19,7 @@ const ribbons = [
   {/* Decorative ribbons, like the hatched swirls in the sketch. aria-hidden hides them from screen readers. */}
   <svg class="ribbons" viewBox="0 0 1200 600" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
     {ribbons.map((r) => (
-      <g style={`--ribbon: var(${r.colour}); --width: ${r.width};`}>
+      <g style={'--ribbon: var(' + r.colour + '); --width: ' + r.width + ';'}>
         <path class="band" d={r.d} />
         <path class="hatch" d={r.d} />
       </g>

@@ -25,13 +25,13 @@ export const sortedLevels: Level[] = [...(levelsData as Level[])].sort((a, b) =>
 
 // Web addresses for each kind of page.
 export function levelUrl(level: Level) {
-  return `/videos/${level.id}`;
+  return '/videos/' + level.id;
 }
 
 export function topicUrl(level: Level, topic: Topic) {
-  return `/videos/${level.id}/${topic.id}`;
+  return '/videos/' + level.id + '/' + topic.id;
 }
 
 export function subtopicUrl(level: Level, topic: Topic, subtopic: Subtopic) {
-  return `/videos/${level.id}/${topic.id}/${subtopic.id}`;
+  return '/videos/' + level.id + '/' + topic.id + '/' + subtopic.id;
 }

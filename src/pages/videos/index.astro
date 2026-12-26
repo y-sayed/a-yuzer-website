@@ -1,5 +1,5 @@
 ---
-// All videos, newest first. (Search and sort get added in step 7.)
+// All videos, newest first, with a search box and sort menu.
 import BaseLayout from '../../layouts/BaseLayout.astro';
 import VideoGrid from '../../components/VideoGrid.astro';
 import CategoryLinks from '../../components/CategoryLinks.astro';
@@ -10,14 +10,14 @@ const videos = await getVideos();
 const levelLinks = sortedLevels.map((level) => ({ name: level.name, href: levelUrl(level) }));
 ---
 
-<BaseLayout title="All videos" description="Every A Yuzer maths video: KS3, GCSE, A-Level, Further Maths, SAT and more.">
+<BaseLayout title="All Videos" description="Every A Yuzer maths video: KS3, GCSE, A-Level, Further Maths, SAT and more.">
   <section class="section container">
-    <h1>All videos</h1>
+    <h1>All Videos</h1>
     <p class="intro">{videos.length} videos and counting! Pick a level or browse them all...</p>
 
     <CategoryLinks label="Levels" links={levelLinks} />
 
-    <VideoGrid videos={videos} />
+    <VideoGrid videos={videos} search sort />
   </section>
 </BaseLayout>
 

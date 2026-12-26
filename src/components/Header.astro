@@ -54,10 +54,10 @@ function isCurrent(href: string) {
                 <ul class="panel-grid">
                   {sortedLevels.map((level) => (
                     <li>
-                      <a class="level-link" href={`/videos/${level.id}`}>{level.name}</a>
+                      <a class="level-link" href={'/videos/' + level.id}>{level.name}</a>
                       <ul class="topic-list">
                         {level.topics.map((topic) => (
-                          <li><a href={`/videos/${level.id}/${topic.id}`}>{topic.name}</a></li>
+                          <li><a href={'/videos/' + level.id + '/' + topic.id}>{topic.name}</a></li>
                         ))}
                       </ul>
                     </li>

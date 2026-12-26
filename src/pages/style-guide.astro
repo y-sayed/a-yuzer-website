@@ -40,7 +40,7 @@ const mascots = [
     <h2>Colours</h2>
     <div class="swatches">
       {colours.map((c) => (
-        <div class="swatch" style={`background: var(${c.variable}); color: var(--colour-${c.text});`}>
+        <div class="swatch" style={'background: var(' + c.variable + '); color: var(--colour-' + c.text + ');'}>
           <strong>{c.name}</strong>
           <code>{c.hex}</code>
           <code>{c.variable}</code>
@@ -54,10 +54,10 @@ const mascots = [
       {headingFonts.map((f) => (
         <div class="font-card">
           <p class="font-name">{f.name}</p>
-          <p class="font-sample" style={`font-family: var(${f.variable});`}>
+          <p class="font-sample" style={'font-family: var(' + f.variable + ');'}>
             It's all about the Y
           </p>
-          <p class="font-sample small" style={`font-family: var(${f.variable});`}>
+          <p class="font-sample small" style={'font-family: var(' + f.variable + ');'}>
             Solve for x: 2x + 3 = 11
           </p>
         </div>

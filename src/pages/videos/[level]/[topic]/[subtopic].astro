@@ -27,8 +27,8 @@ const videos = (await getVideos()).filter(
 ---
 
 <BaseLayout
-  title={`${subtopic.name} (${level.name} ${topic.name})`}
-  description={`${level.name} ${topic.name}: ${subtopic.name} videos from A Yuzer.`}
+  title={subtopic.name + ' (' + level.name + ' ' + topic.name + ')'}
+  description={level.name + ' ' + topic.name + ': ' + subtopic.name + ' videos from A Yuzer.'}
 >
   <section class="section container">
     <p class="crumbs">
@@ -38,6 +38,6 @@ const videos = (await getVideos()).filter(
     <h1>{subtopic.name}</h1>
     <p class="subtitle">{level.name} · {topic.name}</p>
 
-    <VideoGrid videos={videos} emptyMessage={`${subtopic.name} videos are coming soon!`} />
+    <VideoGrid videos={videos} search sort emptyMessage={subtopic.name + ' videos are coming soon!'} />
   </section>
 </BaseLayout>

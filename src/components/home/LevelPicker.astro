@@ -8,12 +8,12 @@ const levels = sortedLevels.filter((level) => !notShownHere.includes(level.id));
 ---
 
 <section id="levels" class="section container">
-  <h2 class="section-title">Find your level</h2>
+  <h2 class="section-title">Find Your Level</h2>
 
   <ul class="level-grid">
     {levels.map((level) => (
       <li>
-        <a class="level-card" href={`/videos/${level.id}`}>
+        <a class="level-card" href={'/videos/' + level.id}>
           <span class="level-name">{level.name}</span>
           <span class="level-topics">{level.topics.length} topics →</span>
         </a>

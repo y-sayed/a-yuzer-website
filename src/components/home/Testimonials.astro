@@ -1,5 +1,5 @@
 ---
-// "Testimonials": positive feedback, shown one at a time in a swipeable row with dots.
+// "Testimonials": positive feedback, shown one at a time in a swipeable row, with arrows on either side.
 const leftArrow = '⇠';
 const rightArrow = '⇢';
 
@@ -11,84 +11,81 @@ const testimonials = [
   { id: 'four', quote: 'QUOTE 4 GOES HERE', name: 'USERNAME', source: 'YouTube' },
   { id: 'five', quote: 'QUOTE 5 GOES HERE', name: 'USERNAME', source: 'TikTok' },
 ];
+
+// To make the row loop forever: a copy of the last review goes before the first,
+// and a copy of the first goes after the last.  [5, 1, 2, 3, 4, 5, 1]
+const loop = [testimonials[testimonials.length - 1], ...testimonials, testimonials[0]];
 ---
 
 
 <section class="section container">
   <h2 class="section-title">Testimonials</h2>
 
-  {/* The slides: .map() repeats this <li> once for each review in the testimonials list above */}
-  <ul class="track">
-    {testimonials.map((item) => (<li class="slide" id={`t-${item.id}`}>
-                                  <blockquote>
-                                    <p class="quote">“{item.quote}”</p>
-                                  </blockquote>
-                                  <p class="name">~ {item.name} ({item.source})</p>
-                                </li>))}
-  </ul>
+  <div class="slider">
+    {/* The slides: .map() repeats this <li> once for each review in the loop list above.
+        The two copies are hidden from screen readers, so each review is only read out once. */}
+    <ul class="track">
+      {loop.map((item, index) => (<li class="slide" aria-hidden={index === 0 || index === loop.length - 1 ? 'true' : undefined}>
+                                    <blockquote>
+                                      <p class="quote">“{item.quote}”</p>
+                                    </blockquote>
+                                    <p class="name">~ {item.name} ({item.source})</p>
+                                  </li>))}
+    </ul>
 
-  {/* Arrow buttons: arrows either side of the dots */}
-  <div class="controls">
-    <button class="arrow prev" type="button" aria-label="Previous testimonial">{leftArrow}</button>
-
-    {/* The dots: One link per review, each jumping to its slide [Reviews are 1-indexed, hence index + 1] */}
-    <nav class="dots" aria-label="Testimonials">
-      {testimonials.map((item, index) => (<a href={`#t-${item.id}`}>
-                                            <span class="visually-hidden">Testimonial {index + 1}</span>
-                                          </a>))}
-    </nav>
-
-    <button class="arrow next" type="button" aria-label="Next testimonial">{rightArrow}</button>
+    {/* Arrow buttons on the left and right edges (shared .arrow-button style in global.css) */}
+    <button class="arrow-button testimonial-prev" type="button" aria-label="Previous testimonial">{leftArrow}</button>
+    <button class="arrow-button testimonial-next" type="button" aria-label="Next testimonial">{rightArrow}</button>
   </div>
 </section>
 
 
 <script>
-  // Moves the slides (not the page) when a dot or arrow is clicked,
-  // and fills in the dot for the slide currently showing.
+  // Moves the slides when an arrow is clicked or the row is swiped, looping round forever.
   const track = document.querySelector('.track') as HTMLElement;
-  const dots = document.querySelectorAll('.dots a');
-  const prevButton = document.querySelector('.arrow.prev') as HTMLButtonElement;
-  const nextButton = document.querySelector('.arrow.next') as HTMLButtonElement;
+  const slides = track.querySelectorAll('.slide');   // includes the 2 copies at either end
+  const firstReal = 1;
+  const lastReal = slides.length - 2;
+  const prevButton = document.querySelector('.testimonial-prev') as HTMLButtonElement;
+  const nextButton = document.querySelector('.testimonial-next') as HTMLButtonElement;
 
   // Which slide is showing? Every slide is one track wide, so divide the scroll distance by that width.
   function currentSlide() {
     return Math.round(track.scrollLeft / track.clientWidth);
   }
 
-  // Slide the track sideways to slide number `index` (0 = first).
-  function goTo(index: number) {
-    const last = dots.length - 1;
-    if (index < 0) index = last;   // Before the first? Wrap round to the last
-    if (index > last) index = 0;   // After the last? Wrap round to the first
-    track.scrollTo({ left: index * track.clientWidth });
+  // Slide the track sideways to slide number 'index'. "smooth" glides, "instant" jumps.
+  function goTo(index: number, behavior: ScrollBehavior = 'smooth') {
+    track.scrollTo({ left: index * track.clientWidth, behavior: behavior });
   }
-
-  // Dots: stop the link's normal "jump the page" behaviour, then slide instead.
-  dots.forEach((dot, index) => {
-    dot.addEventListener('click', (event) => {
-      event.preventDefault();   // Cancel the page jump
-      goTo(index);
-    });
-  });
 
   prevButton.addEventListener('click', () => goTo(currentSlide() - 1));
   nextButton.addEventListener('click', () => goTo(currentSlide() + 1));
 
-  // Fill in the current slide's dot, whenever the track moves (clicks or swipes).
-  function updateDots() {
-    const current = currentSlide();
-    dots.forEach((dot, index) => {
-      dot.setAttribute('aria-current', index === current ? 'true' : 'false');
-    });
-  }
+  // Once scrolling stops, if we've landed on a copy, jump instantly to the real review it copies.
+  // Both look identical, so nobody sees the jump, and there's always another slide either side.
+  let timer = 0;
+  track.addEventListener('scroll', () => {
+    window.clearTimeout(timer);
+    timer = window.setTimeout(() => {
+      const current = currentSlide();
+      if (current === 0) goTo(lastReal, 'instant');                  // copy of the last review
+      if (current === slides.length - 1) goTo(firstReal, 'instant'); // copy of the first review
+    }, 150);   // "stopped" = no scrolling for 150 milliseconds
+  });
 
-  track.addEventListener('scroll', updateDots);
-  updateDots();
+  // Start on the first real review, not the copy before it.
+  goTo(firstReal, 'instant');
 </script>
 
 
 <style>
+  /* Holds the slides and arrows, so the arrows can be placed relative to it */
+  .slider {
+    position: relative;
+    margin-top: var(--space-8);
+  }
+
   /* The row of slides, scrolling sideways */
   .track {
     display: flex;                   /* slides side by side in a row */
@@ -98,14 +95,14 @@ const testimonials = [
     scrollbar-width: none;           /* hide the scrollbar */
     list-style: none;                /* no bullet points */
     padding: 0;
-    margin: var(--space-8) 0 0;
+    margin: 0;
   }
 
   /* Each slide fills the whole width of the row */
   .slide {
     flex: 0 0 100%;                  /* don't grow (0), don't shrink (0), always 100% wide */
     scroll-snap-align: center;       /* this is where scrolling stops */
-    padding: var(--space-12) var(--space-6);
+    padding: var(--space-12);         /* roomy sides, so the arrows never cover the quote */
     border-radius: var(--radius-lg);
     background: var(--bg-soft);
     text-align: center;
@@ -130,52 +127,20 @@ const testimonials = [
     font-weight: 700;
   }
 
-  /* The row under the slides: ⇠ dots ⇢ */
-  .controls {
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    gap: var(--space-4);
-    margin-top: var(--space-6);
+  /* Arrows sit on the left and right edges, halfway down the slide */
+  .testimonial-prev,
+  .testimonial-next {
+    position: absolute;
+    top: 50%;
+    transform: translateY(-50%);     /* pull up by half its own height, so it's exactly centred */
+    box-shadow: var(--shadow);
   }
 
-  /* Rounded arrow buttons */
-  .arrow {
-    width: 44px;                     /* 44px is the minimum comfortable size for a finger tap */
-    height: 44px;
-    border: 2px solid var(--colour-navy);
-    border-radius: 45%;
-    background: var(--colour-white);
-    color: var(--colour-navy);
-    font-size: 1.5rem;
-    cursor: pointer;
+  .testimonial-prev {
+    left: calc(-1 * var(--space-4));
   }
 
-  .arrow:hover {
-    background: var(--colour-ice);
-  }
-
-  /* The row of dots, between the arrows */
-  .dots {
-    display: flex;
-    justify-content: center;
-    gap: var(--space-3);
-  }
-
-  /* Each dot: a small circle */
-  .dots a {
-    width: 12px;
-    height: 12px;
-    border-radius: 50%;              /* 50% rounding turns a square into a circle */
-    background: var(--colour-ice);
-  }
-
-  .dots a:hover {
-    background: var(--accent);
-  }
-
-  /* The dot for the slide currently showing */
-  .dots a[aria-current='true'] {
-    background: var(--colour-navy);
+  .testimonial-next {
+    right: calc(-1 * var(--space-4));
   }
 </style>

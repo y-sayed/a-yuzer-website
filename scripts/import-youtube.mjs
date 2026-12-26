@@ -24,7 +24,7 @@ if (!apiKey) {
 
 // Ask the YouTube API for something and return the JSON answer.
 async function youtube(endpoint, params) {
-  const url = new URL(`${API}/${endpoint}`);
+  const url = new URL(API + '/' + endpoint);
   for (const [name, value] of Object.entries({ ...params, key: apiKey })) {
     url.searchParams.set(name, value);
   }
@@ -32,7 +32,7 @@ async function youtube(endpoint, params) {
   const data = await response.json();
   if (!response.ok) {
     // Show YouTube's explanation, but never the address (it contains the key).
-    throw new Error(`YouTube API error (${response.status}): ${data.error?.message ?? 'unknown'}`);
+    throw new Error('YouTube API error (' + response.status + '): ' + (data.error?.message ?? 'unknown'));
   }
   return data;
 }
@@ -74,7 +74,7 @@ async function existingYoutubeIds() {
 // 1. Find the channel's "uploads" playlist (every channel has one listing all its videos).
 const channel = await youtube('channels', { part: 'contentDetails', forHandle: CHANNEL_HANDLE });
 const uploadsPlaylist = channel.items?.[0]?.contentDetails?.relatedPlaylists?.uploads;
-if (!uploadsPlaylist) throw new Error(`Couldn't find the channel ${CHANNEL_HANDLE}.`);
+if (!uploadsPlaylist) throw new Error('Could not find the channel ' + CHANNEL_HANDLE + '.');
 
 // 2. Collect every video id from that playlist, 50 at a time (YouTube's maximum per request).
 const videoIds = [];
@@ -110,33 +110,36 @@ for (const video of videos) {
   if (alreadyImported.has(video.id)) continue;
 
   let name = toFileName(video.snippet.title);
-  for (let n = 2; usedNames.has(name); n++) name = `${toFileName(video.snippet.title)}-${n}`;
+  for (let n = 2; usedNames.has(name); n++) name = toFileName(video.snippet.title) + '-' + n;
   usedNames.add(name);
 
-  const file = `---
-title: ${JSON.stringify(video.snippet.title)}
-published: ${video.snippet.publishedAt.slice(0, 10)}
-durationSeconds: ${toSeconds(video.contentDetails.duration) ?? 1}
-youtubeId: ${JSON.stringify(video.id)}
-vertical: ${Number(video.player.embedHeight) > Number(video.player.embedWidth)}
-levels: []
-topics: []
-featured: false
----
-
-${video.snippet.description.trim()}
-`;
+  // The new file, one line per entry. join('\n') puts a line break between each.
+  const file = [
+    '---',
+    'title: ' + JSON.stringify(video.snippet.title),
+    'published: ' + video.snippet.publishedAt.slice(0, 10),
+    'durationSeconds: ' + (toSeconds(video.contentDetails.duration) ?? 1),
+    'youtubeId: ' + JSON.stringify(video.id),
+    'vertical: ' + (Number(video.player.embedHeight) > Number(video.player.embedWidth)),
+    'levels: []',
+    'topics: []',
+    'featured: false',
+    '---',
+    '',
+    video.snippet.description.trim(),
+    '',
+  ].join('\n');
 
   if (dryRun) {
-    console.log(`would create ${name}.md   (${video.snippet.title})`);
+    console.log('would create ' + name + '.md   (' + video.snippet.title + ')');
   } else {
-    await writeFile(path.join(VIDEOS_DIR, `${name}.md`), file);
+    await writeFile(path.join(VIDEOS_DIR, name + '.md'), file);
   }
   created++;
 }
 
 console.log(
-  `\n${videos.length} public videos on ${CHANNEL_HANDLE}. ` +
-    `${dryRun ? 'Would create' : 'Created'} ${created} new file(s), ` +
-    `skipped ${videos.length - created} already imported.`
+  '\n' + videos.length + ' public videos on ' + CHANNEL_HANDLE + '. ' +
+    (dryRun ? 'Would create' : 'Created') + ' ' + created + ' new file(s), ' +
+    'skipped ' + (videos.length - created) + ' already imported.'
 );

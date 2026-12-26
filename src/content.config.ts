@@ -36,7 +36,7 @@ const videos = defineCollection({
       }
       for (const levelId of video.levels) {
         if (!levels.some((l) => l.id === levelId)) {
-          ctx.addIssue({ code: 'custom', message: `Unknown level "${levelId}". Check levels.json.` });
+          ctx.addIssue({ code: 'custom', message: 'Unknown level "' + levelId + '". Check levels.json.' });
         }
       }
       // Each topic must belong to at least one of the video's levels.
@@ -45,7 +45,7 @@ const videos = defineCollection({
         if (!chosenLevels.some((l) => l.topics.some((t) => t.id === topicId))) {
           ctx.addIssue({
             code: 'custom',
-            message: `Topic "${topicId}" isn't in any of this video's levels (${video.levels.join(', ')}). Check levels.json.`,
+            message: 'Topic "' + topicId + '" is not in any of the levels of this video (' + video.levels.join(', ') + '). Check levels.json.',
           });
         }
       }
@@ -55,7 +55,7 @@ const videos = defineCollection({
         if (!chosenTopics.some((t) => t.subtopics?.some((s) => s.id === subtopicId))) {
           ctx.addIssue({
             code: 'custom',
-            message: `Subtopic "${subtopicId}" isn't in any of this video's topics (${video.topics.join(', ')}). Check levels.json.`,
+            message: 'Subtopic "' + subtopicId + '" is not in any of the topics of this video (' + video.topics.join(', ') + '). Check levels.json.',
           });
         }
       }

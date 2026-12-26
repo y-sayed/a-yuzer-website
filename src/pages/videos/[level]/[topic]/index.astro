@@ -28,8 +28,8 @@ const subtopicLinks = (topic.subtopics ?? []).map((subtopic) => ({
 ---
 
 <BaseLayout
-  title={`${topic.name} (${level.name})`}
-  description={`${level.name} ${topic.name} videos from A Yuzer: short, clear explanations of the why.`}
+  title={topic.name + ' (' + level.name + ')'}
+  description={level.name + ' ' + topic.name + ' videos from A Yuzer: short, clear explanations of the why.'}
 >
   <section class="section container">
     <p class="crumbs">
@@ -38,8 +38,8 @@ const subtopicLinks = (topic.subtopics ?? []).map((subtopic) => ({
     <h1>{topic.name}</h1>
     <p class="subtitle">{level.name}</p>
 
-    <CategoryLinks label={`${topic.name} subtopics`} links={subtopicLinks} />
+    <CategoryLinks label={topic.name + ' subtopics'} links={subtopicLinks} />
 
-    <VideoGrid videos={videos} emptyMessage={`${topic.name} videos for ${level.name} are coming soon!`} />
+    <VideoGrid videos={videos} search sort emptyMessage={topic.name + ' videos for ' + level.name + ' are coming soon!'} />
   </section>
 </BaseLayout>

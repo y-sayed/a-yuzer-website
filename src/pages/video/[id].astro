@@ -23,11 +23,11 @@ const more = (related.length > 0 ? related : others).slice(0, 3);
 
 const date = published.toLocaleDateString('en-GB', { day: 'numeric', month: 'long', year: 'numeric' });
 const watchUrl = youtubeId
-  ? `https://www.youtube.com/watch?v=${youtubeId}`
-  : `https://www.tiktok.com/@imayuzer/video/${tiktokId}`;
+  ? 'https://www.youtube.com/watch?v=' + youtubeId
+  : 'https://www.tiktok.com/@imayuzer/video/' + tiktokId;
 ---
 
-<BaseLayout title={title} description={`${title}: a short, clear maths explanation from A Yuzer.`}>
+<BaseLayout title={title} description={title + ': a short, clear maths explanation from A Yuzer.'}>
   <article class="section container watch">
     <p class="crumbs"><a href="/videos">All videos</a></p>
 

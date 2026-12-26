@@ -17,9 +17,9 @@ const { youtubeId, tiktokId, vertical, title } = video.data;
     <button
       class="play"
       type="button"
-      data-src={`https://www.youtube-nocookie.com/embed/${youtubeId}?autoplay=1&rel=0`}
+      data-src={'https://www.youtube-nocookie.com/embed/' + youtubeId + '?autoplay=1&rel=0'}
       data-title={title}
-      aria-label={`Play video: ${title}`}
+      aria-label={'Play video: ' + title}
     >
       <img src={thumbnailUrl(video)} alt="" width="480" height="360" />
       <svg class="play-icon" viewBox="0 0 68 48" width="68" height="48" aria-hidden="true">
@@ -30,7 +30,7 @@ const { youtubeId, tiktokId, vertical, title } = video.data;
   ) : (
     tiktokId && (
       <iframe
-        src={`https://www.tiktok.com/embed/v2/${tiktokId}`}
+        src={'https://www.tiktok.com/embed/v2/' + tiktokId}
         title={title}
         allow="encrypted-media; fullscreen"
         loading="lazy"
