@@ -1,0 +1,31 @@
+---
+// One page per level, e.g. /videos/gcse. The [level] in the file name is filled in
+// from the list returned by getStaticPaths below, so this one file makes 7 pages.
+import BaseLayout from '../../../layouts/BaseLayout.astro';
+import VideoGrid from '../../../components/VideoGrid.astro';
+import CategoryLinks from '../../../components/CategoryLinks.astro';
+import { getVideos } from '../../../lib/videos';
+import { sortedLevels, topicUrl } from '../../../lib/levels';
+
+export function getStaticPaths() {
+  return sortedLevels.map((level) => ({
+    params: { level: level.id },   // fills in [level] in the address
+    props: { level },              // passed to this page as Astro.props
+  }));
+}
+
+const { level } = Astro.props;
+const videos = (await getVideos()).filter((v) => v.data.levels.includes(level.id));
+const topicLinks = level.topics.map((topic) => ({ name: topic.name, href: topicUrl(level, topic) }));
+---
+
+<BaseLayout title={`${level.name} videos`} description={`Short, clear ${level.name} videos from A Yuzer, by topic.`}>
+  <section class="section container">
+    <p class="crumbs"><a href="/videos">All videos</a> / {level.name}</p>
+    <h1>{level.name}</h1>
+
+    <CategoryLinks label={`${level.name} topics`} links={topicLinks} />
+
+    <VideoGrid videos={videos} emptyMessage={`${level.name} videos are coming soon!`} />
+  </section>
+</BaseLayout>

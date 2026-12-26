@@ -13,13 +13,13 @@ const year = new Date().getFullYear();
 
     <nav aria-label="Footer" class="footer-nav">
         <ul>
-            {nav.map((item) => (<li><a href={item.href}>{item.label}</a></li>))}    <!-- Go through the menu items, turn them into links -->
+            {nav.map((item) => (<li><a href={item.href}>{item.label}</a></li>))}    {/* Go through the menu items, turn them into links */}
         </ul>
     </nav>
 
-    <Image src={yuzer} alt="A Yuzer Mascot" height={120} densities={[1, 2]} />      <!-- Densities makes a normal version and a double-sharp version for high-res screens -->
+    <Image src={yuzer} alt="A Yuzer Mascot" height={120} densities={[1, 2]} />      {/* Densities makes a normal version and a double-sharp version for high-res screens */}
 
-    <!-- target="_blank" opens link in new tab | rel="noopener" prevents new tab from being able to control my page -->
+    {/* target="_blank" opens link in new tab | rel="noopener" prevents new tab from being able to control my page */}
     <ul class="socials">
         {site.socials.map((social) => (<li><a href={social.url} target="_blank" rel="noopener"> 
             {social.name} <span class="handle">{social.handle}</span>

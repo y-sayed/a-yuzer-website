@@ -1,0 +1,94 @@
+---
+// One video as a clickable card: thumbnail, length, title and level.
+// Use it like:  <VideoCard video={video} />
+import { videoUrl, thumbnailUrl, formatDuration, isShort, sortedLevels, type Video } from '../lib/videos';
+
+interface Props {
+  video: Video;
+}
+
+const { video } = Astro.props;
+const thumbnail = thumbnailUrl(video);
+const duration = formatDuration(video.data.durationSeconds);
+const levelNames = sortedLevels.filter((l) => video.data.levels.includes(l.id)).map((l) => l.name);
+---
+
+<a class="video-card" href={videoUrl(video)}>
+  <div class="thumb">
+    {thumbnail && <img src={thumbnail} alt="" width="480" height="360" loading="lazy" decoding="async" />}
+    {duration && <span class="duration">{duration}</span>}
+    {isShort(video) && <span class="short">Short</span>}
+  </div>
+  <h3>{video.data.title}</h3>
+  {levelNames.length > 0 && (
+    <p class="levels">
+      {levelNames.map((name) => <span class="tag">{name}</span>)}
+    </p>
+  )}
+</a>
+
+<style>
+  .video-card {
+    display: block;
+    text-decoration: none;
+  }
+
+  .thumb {
+    position: relative;
+    aspect-ratio: 16 / 9;
+    overflow: hidden;
+    border-radius: var(--radius);
+    background: linear-gradient(135deg, var(--colour-ice), var(--colour-sky));
+  }
+
+  /* Fill the 16:9 box, cropping YouTube's black bars off the top and bottom. */
+  img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    transition: transform 0.3s;
+  }
+
+  .video-card:hover img {
+    transform: scale(1.04);
+  }
+
+  .duration,
+  .short {
+    position: absolute;
+    bottom: var(--space-2);
+    padding: 0.1rem 0.45rem;
+    border-radius: var(--radius-sm);
+    background: rgb(9 51 107 / 0.85);
+    color: var(--colour-white);
+    font-size: var(--text-sm);
+    font-weight: 700;
+  }
+
+  .duration {
+    right: var(--space-2);
+  }
+
+  .short {
+    left: var(--space-2);
+  }
+
+  h3 {
+    margin: var(--space-3) 0 var(--space-2);
+    font-family: var(--font-body);
+    font-size: var(--text-base);
+    line-height: 1.35;
+  }
+
+  .video-card:hover h3 {
+    text-decoration: underline;
+    text-decoration-color: var(--accent-2);
+  }
+
+  .levels {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--space-1);
+    margin: 0;
+  }
+</style>

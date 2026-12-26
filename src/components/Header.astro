@@ -2,13 +2,11 @@
 // The header shown at the top of every page: logo, main menu,
 // the Videos panel (levels and their topics) and the phone menu.
 import { site, nav } from '../data/site';
-import levels from '../data/levels.json';
+import { sortedLevels } from '../lib/levels';
 
 // The address of the page being built, without a trailing slash, e.g. "/videos/gcse".
 const path = Astro.url.pathname.replace(/\/$/, '') || '/';
 
-// Levels in the order set in levels.json.
-const sortedLevels = [...levels].sort((a, b) => a.order - b.order);
 
 // Is this menu item the page we're on (or a page inside it)?
 function isCurrent(href: string) {

@@ -12,7 +12,8 @@
     "astro": "astro",
     "generate-types": "cf workers types",
     "deploy": "cf deploy",
-    "deploy:preview": "cf previews deploy"
+    "deploy:preview": "cf previews deploy",
+    "import:youtube": "node --env-file=.env scripts/import-youtube.mjs"
   },
   "dependencies": {
     "@astrojs/cloudflare": "^15.0.0",

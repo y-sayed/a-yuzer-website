@@ -32,7 +32,7 @@ const canonical = new URL(Astro.url.pathname, site.url);
     <link rel="canonical" href={canonical} />
     {noindex && <meta name="robots" content="noindex" />}
 
-    <!-- How the page looks when shared on social media or in messages -->
+    {/* How the page looks when shared on social media or in messages */}
     <meta property="og:type" content="website" />
     <meta property="og:site_name" content={site.name} />
     <meta property="og:title" content={fullTitle} />

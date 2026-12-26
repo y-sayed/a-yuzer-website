@@ -1,0 +1,105 @@
+---
+// Shows the video's thumbnail with a play button. The real YouTube player only
+// loads when it's clicked, which keeps pages fast, and uses YouTube's
+// privacy-enhanced address so no tracking cookies are set before then.
+import { thumbnailUrl, type Video } from '../lib/videos';
+
+interface Props {
+  video: Video;
+}
+
+const { video } = Astro.props;
+const { youtubeId, tiktokId, vertical, title } = video.data;
+---
+
+<div class:list={['player', { vertical }]}>
+  {youtubeId ? (
+    <button
+      class="play"
+      type="button"
+      data-src={`https://www.youtube-nocookie.com/embed/${youtubeId}?autoplay=1&rel=0`}
+      data-title={title}
+      aria-label={`Play video: ${title}`}
+    >
+      <img src={thumbnailUrl(video)} alt="" width="480" height="360" />
+      <svg class="play-icon" viewBox="0 0 68 48" width="68" height="48" aria-hidden="true">
+        <rect width="68" height="48" rx="14" fill="#09336b" opacity="0.9" />
+        <path d="M27 14l18 10-18 10z" fill="#fff" />
+      </svg>
+    </button>
+  ) : (
+    tiktokId && (
+      <iframe
+        src={`https://www.tiktok.com/embed/v2/${tiktokId}`}
+        title={title}
+        allow="encrypted-media; fullscreen"
+        loading="lazy"
+      ></iframe>
+    )
+  )}
+</div>
+
+<script>
+  // Swap each play button for the real YouTube player when it's clicked.
+  document.querySelectorAll<HTMLButtonElement>('.player .play').forEach((button) => {
+    button.addEventListener('click', () => {
+      const iframe = document.createElement('iframe');
+      iframe.src = button.dataset.src!;
+      iframe.title = button.dataset.title!;
+      iframe.allow = 'accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share';
+      iframe.allowFullscreen = true;
+      button.replaceWith(iframe);
+    });
+  });
+</script>
+
+<style>
+  .player {
+    position: relative;
+    aspect-ratio: 16 / 9;
+    overflow: hidden;
+    border-radius: var(--radius-lg);
+    background: var(--colour-navy);
+    box-shadow: var(--shadow);
+  }
+
+  /* Portrait videos (Shorts): tall and narrow, never taller than the screen. */
+  .player.vertical {
+    aspect-ratio: 9 / 16;
+    width: min(100%, calc(80vh * 9 / 16));
+    margin-inline: auto;
+  }
+
+  .play,
+  .player :global(iframe) {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    border: 0;
+  }
+
+  .play {
+    padding: 0;
+    background: none;
+    cursor: pointer;
+  }
+
+  .play img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+  }
+
+  .play-icon {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    transition: transform 0.15s;
+  }
+
+  .play:hover .play-icon {
+    transform: translate(-50%, -50%) scale(1.1);
+  }
+</style>

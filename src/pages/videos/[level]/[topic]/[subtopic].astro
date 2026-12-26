@@ -1,0 +1,43 @@
+---
+// One page per subtopic, e.g. /videos/a-level/pure/algebraic-methods.
+// Only topics with "subtopics" in levels.json get these pages.
+import BaseLayout from '../../../../layouts/BaseLayout.astro';
+import VideoGrid from '../../../../components/VideoGrid.astro';
+import { getVideos } from '../../../../lib/videos';
+import { sortedLevels, levelUrl, topicUrl } from '../../../../lib/levels';
+
+export function getStaticPaths() {
+  return sortedLevels.flatMap((level) =>
+    level.topics.flatMap((topic) =>
+      (topic.subtopics ?? []).map((subtopic) => ({
+        params: { level: level.id, topic: topic.id, subtopic: subtopic.id },
+        props: { level, topic, subtopic },
+      }))
+    )
+  );
+}
+
+const { level, topic, subtopic } = Astro.props;
+const videos = (await getVideos()).filter(
+  (v) =>
+    v.data.levels.includes(level.id) &&
+    v.data.topics.includes(topic.id) &&
+    v.data.subtopics.includes(subtopic.id)
+);
+---
+
+<BaseLayout
+  title={`${subtopic.name} (${level.name} ${topic.name})`}
+  description={`${level.name} ${topic.name}: ${subtopic.name} videos from A Yuzer.`}
+>
+  <section class="section container">
+    <p class="crumbs">
+      <a href="/videos">All videos</a> / <a href={levelUrl(level)}>{level.name}</a> /{' '}
+      <a href={topicUrl(level, topic)}>{topic.name}</a> / {subtopic.name}
+    </p>
+    <h1>{subtopic.name}</h1>
+    <p class="subtitle">{level.name} · {topic.name}</p>
+
+    <VideoGrid videos={videos} emptyMessage={`${subtopic.name} videos are coming soon!`} />
+  </section>
+</BaseLayout>

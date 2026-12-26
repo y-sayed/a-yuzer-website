@@ -1,15 +1,17 @@
 ---
 // A row of cards, one per level, so visitors can jump straight to their level.
-import levels from '../../data/levels.json';
+import { sortedLevels } from '../../lib/levels';
 
-const sortedLevels = [...levels].sort((a, b) => a.order - b.order);
+// Levels left out of this section (they still appear in the header's Videos menu).
+const notShownHere = ['computer-science', 'other'];
+const levels = sortedLevels.filter((level) => !notShownHere.includes(level.id));
 ---
 
 <section id="levels" class="section container">
   <h2 class="section-title">Find your level</h2>
 
   <ul class="level-grid">
-    {sortedLevels.map((level) => (
+    {levels.map((level) => (
       <li>
         <a class="level-card" href={`/videos/${level.id}`}>
           <span class="level-name">{level.name}</span>

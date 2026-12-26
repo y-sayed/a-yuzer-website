@@ -1,11 +1,12 @@
 ---
-// "Latest videos…": the three newest videos.
-// Placeholder cards for now. On Day 3 these become real videos from the library.
-const placeholders = [
-  { title: 'Video title goes here', level: 'GCSE Maths' },
-  { title: 'Another great explanation', level: 'A-Level Maths' },
-  { title: 'A quick maths trick', level: 'KS3 Maths' },
-];
+// "Latest videos…": The five newest videos in a row you can swipe, with arrows either side.
+import VideoCard from '../VideoCard.astro';
+import { getVideos } from '../../lib/videos';
+
+const leftArrow = '⇠';
+const rightArrow = '⇢';
+
+const latest = (await getVideos()).slice(0, 5);
 ---
 
 <section class="section container">
@@ -14,21 +15,45 @@ const placeholders = [
     <a href="/videos">See all videos →</a>
   </div>
 
-  <ul class="video-grid">
-    {placeholders.map((video) => (
-      <li class="video-card">
-        <div class="thumb">
-          <svg viewBox="0 0 24 24" width="48" height="48" aria-hidden="true">
-            <circle cx="12" cy="12" r="12" fill="currentColor" opacity="0.9" />
-            <path d="M10 8l6 4-6 4z" fill="white" />
-          </svg>
-        </div>
-        <h3>{video.title}</h3>
-        <span class="tag">{video.level}</span>
-      </li>
-    ))}
-  </ul>
+  <div class="carousel">
+    <ul class="carousel-track">
+      {latest.map((video) => (
+        <li class="carousel-item"><VideoCard video={video} /></li>
+      ))}
+    </ul>
+
+    <button class="arrow-button carousel-prev" type="button" aria-label="Previous videos">{leftArrow}</button>
+    <button class="arrow-button carousel-next" type="button" aria-label="More videos">{rightArrow}</button>
+  </div>
 </section>
+
+<script>
+  // Arrows move the row along by one card, and grey out at either end.
+  const track = document.querySelector('.carousel-track') as HTMLElement;
+  const prevButton = document.querySelector('.carousel-prev') as HTMLButtonElement;
+  const nextButton = document.querySelector('.carousel-next') as HTMLButtonElement;
+
+  // How far one step is: The width of a card plus the gap after it.
+  function stepSize() {
+    const card = track.querySelector('.carousel-item') as HTMLElement;
+    const gap = parseFloat(getComputedStyle(track).columnGap);
+    return card.offsetWidth + gap;
+  }
+
+  prevButton.addEventListener('click', () => track.scrollBy({ left: -stepSize() }));
+  nextButton.addEventListener('click', () => track.scrollBy({ left: stepSize() }));
+
+  // At the start, "previous" does nothing, so disable it (and "next" at the end).
+  function updateArrows() {
+    const maxScroll = track.scrollWidth - track.clientWidth;
+    prevButton.disabled = track.scrollLeft <= 1;
+    nextButton.disabled = track.scrollLeft >= maxScroll - 1;
+  }
+
+  track.addEventListener('scroll', updateArrows);
+  window.addEventListener('resize', updateArrows);
+  updateArrows();
+</script>
 
 <style>
   .section-head {
@@ -48,27 +73,67 @@ const placeholders = [
     font-weight: 700;
   }
 
-  .video-grid {
-    list-style: none;
-    margin: var(--space-6) 0 0;
-    padding: 0;
-    display: grid;
-    grid-template-columns: repeat(auto-fill, minmax(min(100%, 18rem), 1fr));
+  /* How wide each card is. "cqw" means "% of the carousel's width" (thanks to container-type).
+     Phones show one card and a peek of the next, tablets two, laptops exactly three. */
+  .carousel {
+    --card-width: 82cqw;
+    position: relative;               /* the arrows are placed relative to this box */
+    container-type: inline-size;
+    margin-top: var(--space-6);
+  }
+
+  @media (min-width: 640px) {
+    .carousel {
+      --card-width: 46cqw;
+    }
+  }
+
+  @media (min-width: 960px) {
+    .carousel {
+      --card-width: calc((100cqw - 2 * var(--space-6)) / 3);
+    }
+  }
+
+  /* The row of cards, scrolling sideways (same idea as the Testimonials track) */
+  .carousel-track {
+    display: flex;
     gap: var(--space-6);
+    overflow-x: auto;
+    scroll-snap-type: x mandatory;
+    scroll-behavior: smooth;
+    scrollbar-width: none;
+    list-style: none;
+    margin: 0;
+    padding: 0 0 var(--space-2);
   }
 
-  .video-card h3 {
-    margin: var(--space-3) 0 var(--space-2);
-    font-family: var(--font-body);
-    font-size: var(--text-base);
+  .carousel-item {
+    flex: 0 0 var(--card-width);      /* never grow or shrink: always --card-width wide */
+    scroll-snap-align: start;         /* scrolling stops with a card at the left edge */
   }
 
-  .thumb {
-    display: grid;
-    place-items: center;
-    aspect-ratio: 16 / 9; /* keeps the video shape at any width */
-    border-radius: var(--radius);
-    background: linear-gradient(135deg, var(--colour-ice), var(--colour-sky));
-    color: var(--colour-navy);
+  /* Arrows sit on the left and right edges, level with the middle of the thumbnails.
+     A thumbnail is 9/16 as tall as it is wide, so its middle is 9/32 of a card's width down. */
+  .carousel-prev,
+  .carousel-next {
+    position: absolute;
+    top: calc(var(--card-width) * 9 / 32);
+    transform: translateY(-50%);
+    box-shadow: var(--shadow);
+  }
+
+  .carousel-prev {
+    left: calc(-1 * var(--space-4));
+  }
+
+  .carousel-next {
+    right: calc(-1 * var(--space-4));
+  }
+
+  /* At either end, hide the arrow that can't go any further. */
+  .carousel-prev:disabled,
+  .carousel-next:disabled {
+    opacity: 0;
+    pointer-events: none;
   }
 </style>

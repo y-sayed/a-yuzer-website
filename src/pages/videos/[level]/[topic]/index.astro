@@ -1,0 +1,45 @@
+---
+// One page per topic within a level, e.g. /videos/a-level/pure.
+// getStaticPaths lists every level + topic pair, so this one file makes ~40 pages.
+// If the topic has subtopics in levels.json, links to them appear at the top.
+import BaseLayout from '../../../../layouts/BaseLayout.astro';
+import VideoGrid from '../../../../components/VideoGrid.astro';
+import CategoryLinks from '../../../../components/CategoryLinks.astro';
+import { getVideos } from '../../../../lib/videos';
+import { sortedLevels, levelUrl, subtopicUrl } from '../../../../lib/levels';
+
+export function getStaticPaths() {
+  return sortedLevels.flatMap((level) =>
+    level.topics.map((topic) => ({
+      params: { level: level.id, topic: topic.id },
+      props: { level, topic },
+    }))
+  );
+}
+
+const { level, topic } = Astro.props;
+const videos = (await getVideos()).filter(
+  (v) => v.data.levels.includes(level.id) && v.data.topics.includes(topic.id)
+);
+const subtopicLinks = (topic.subtopics ?? []).map((subtopic) => ({
+  name: subtopic.name,
+  href: subtopicUrl(level, topic, subtopic),
+}));
+---
+
+<BaseLayout
+  title={`${topic.name} (${level.name})`}
+  description={`${level.name} ${topic.name} videos from A Yuzer: short, clear explanations of the why.`}
+>
+  <section class="section container">
+    <p class="crumbs">
+      <a href="/videos">All videos</a> / <a href={levelUrl(level)}>{level.name}</a> / {topic.name}
+    </p>
+    <h1>{topic.name}</h1>
+    <p class="subtitle">{level.name}</p>
+
+    <CategoryLinks label={`${topic.name} subtopics`} links={subtopicLinks} />
+
+    <VideoGrid videos={videos} emptyMessage={`${topic.name} videos for ${level.name} are coming soon!`} />
+  </section>
+</BaseLayout>

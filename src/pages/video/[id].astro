@@ -1,0 +1,112 @@
+---
+// One page per video, e.g. /video/finding-the-mean. Made from the video files.
+import { render } from 'astro:content';
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import VideoPlayer from '../../components/VideoPlayer.astro';
+import VideoGrid from '../../components/VideoGrid.astro';
+import { getVideos, videoTags, formatDuration, type Video } from '../../lib/videos';
+
+export async function getStaticPaths() {
+  const videos = await getVideos();
+  return videos.map((video) => ({ params: { id: video.id }, props: { video } }));
+}
+
+const { video } = Astro.props as { video: Video };
+const { title, published, durationSeconds, youtubeId, tiktokId } = video.data;
+const { Content } = await render(video);   // turns the Markdown description into HTML
+const tags = videoTags(video);
+
+// "More videos": others sharing a level with this one, or simply the newest ones.
+const others = (await getVideos()).filter((v) => v.id !== video.id);
+const related = others.filter((v) => v.data.levels.some((l) => video.data.levels.includes(l)));
+const more = (related.length > 0 ? related : others).slice(0, 3);
+
+const date = published.toLocaleDateString('en-GB', { day: 'numeric', month: 'long', year: 'numeric' });
+const watchUrl = youtubeId
+  ? `https://www.youtube.com/watch?v=${youtubeId}`
+  : `https://www.tiktok.com/@imayuzer/video/${tiktokId}`;
+---
+
+<BaseLayout title={title} description={`${title}: a short, clear maths explanation from A Yuzer.`}>
+  <article class="section container watch">
+    <p class="crumbs"><a href="/videos">All videos</a></p>
+
+    <div class="layout">
+      <VideoPlayer video={video} />
+
+      <div class="details">
+        <h1>{title}</h1>
+        <p class="meta">
+          <time datetime={published.toISOString().slice(0, 10)}>{date}</time>
+          {durationSeconds && <span> · {formatDuration(durationSeconds)}</span>}
+        </p>
+
+        {tags.length > 0 && (
+          <ul class="tags">
+            {tags.map((tag) => <li><a class="tag" href={tag.href}>{tag.label}</a></li>)}
+          </ul>
+        )}
+
+        <div class="description">
+          <Content />
+        </div>
+
+        <a class="btn btn-secondary" href={watchUrl} target="_blank" rel="noopener">
+          Watch on {youtubeId ? 'YouTube' : 'TikTok'} ↗
+        </a>
+      </div>
+    </div>
+  </article>
+
+  <section class="section container">
+    <h2>More videos</h2>
+    <VideoGrid videos={more} />
+  </section>
+</BaseLayout>
+
+<style>
+  .layout {
+    display: grid;
+    gap: var(--space-8);
+  }
+
+  h1 {
+    font-size: var(--text-xl);
+    margin-bottom: var(--space-2);
+  }
+
+  .meta {
+    color: var(--text-muted);
+  }
+
+  .tags {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--space-2);
+    margin: 0 0 var(--space-6);
+    padding: 0;
+    list-style: none;
+  }
+
+  .tags a {
+    text-decoration: none;
+  }
+
+  /* YouTube descriptions use single line breaks: keep them. */
+  .description :global(p) {
+    white-space: pre-line;
+    overflow-wrap: anywhere;
+  }
+
+  .description {
+    margin-bottom: var(--space-6);
+  }
+
+  /* Player and details side by side on wide screens. */
+  @media (min-width: 960px) {
+    .layout {
+      grid-template-columns: 3fr 2fr;
+      align-items: start;
+    }
+  }
+</style>

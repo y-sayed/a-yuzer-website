@@ -1,0 +1,36 @@
+---
+// A row of pill-shaped links to categories: levels, topics or subtopics.
+// Use it like:  <CategoryLinks label="GCSE topics" links={[{ name: 'Algebra', href: '/videos/gcse/algebra' }]} />
+// Shows nothing if the list is empty.
+
+interface Props {
+  label: string;                             // read out by screen readers, e.g. "GCSE topics"
+  links: { name: string; href: string }[];
+}
+
+const { label, links } = Astro.props;
+---
+
+{links.length > 0 && (
+  <nav class="category-links" aria-label={label}>
+    {links.map((link) => (
+      <a class="tag" href={link.href}>{link.name}</a>
+    ))}
+  </nav>
+)}
+
+<style>
+  .category-links {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--space-2);
+  }
+
+  a {
+    text-decoration: none;
+  }
+
+  a:hover {
+    background: var(--colour-sky);
+  }
+</style>

@@ -1,16 +1,21 @@
 ---
 // "Featured": a highlighted video and blog post, with a picture beside them.
-// Placeholder content for now: on Day 3 the video comes from the video library,
-// and in Week 2 the post comes from the blog.
+// The video is the one marked "featured: true" (or the newest, if none is).
+// The blog post is a placeholder until the blog exists.
 import { Image } from 'astro:assets';
 import yuzerParty from '../../assets/mascot/yuzer-party.png';
+import { getVideos, videoUrl, sortedLevels } from '../../lib/videos';
+
+const videos = await getVideos();
+const video = videos.find((v) => v.data.featured) ?? videos[0];
+const videoLevel = sortedLevels.find((l) => video.data.levels.includes(l.id));
 
 const featured = [
   {
     kind: 'Video',
-    title: 'Why does a negative times a negative make a positive?',
-    href: '/videos',
-    note: 'GCSE Maths',
+    title: video.data.title,
+    href: videoUrl(video),
+    note: videoLevel?.name ?? 'Watch now',
   },
   {
     kind: 'Blog post',

@@ -188,3 +188,33 @@ a:hover {
   font-weight: 700;
   line-height: 1.4;
 }
+
+/* Breadcrumb trail above a page title, e.g. "All videos / GCSE Maths / Algebra". */
+.crumbs {
+  font-size: var(--text-sm);
+  color: var(--text-muted);
+}
+
+/* Small line under a page title, e.g. the level on a topic page. */
+.subtitle {
+  margin-top: calc(-1 * var(--space-2));
+  color: var(--text-muted);
+  font-weight: 700;
+}
+
+/* Round arrow button (⇠ ⇢), e.g. for carousels. */
+.arrow-button {
+  width: 44px;                     /* 44px: comfortable size for a finger tap */
+  height: 44px;
+  border: 2px solid var(--colour-navy);
+  border-radius: 45%;
+  background: var(--colour-white);
+  color: var(--colour-navy);
+  font-size: 1.5rem;
+  cursor: pointer;
+  transition: opacity 0.2s;
+}
+
+.arrow-button:hover {
+  background: var(--colour-ice);
+}

@@ -4,82 +4,192 @@
     "name": "KS3 Maths",
     "order": 1,
     "topics": [
-      { "id": "number", "name": "Number" },
-      { "id": "algebra", "name": "Algebra" },
-      { "id": "ratio-proportion", "name": "Ratio & Proportion" },
-      { "id": "geometry", "name": "Geometry & Measures" },
-      { "id": "probability", "name": "Probability" },
-      { "id": "statistics", "name": "Statistics" }
+      { "id": "1-number-arithmetic", "name": "Number & Arithmetic" },
+      { "id": "1-algebra", "name": "Algebra" },
+      { "id": "1-ratio-proportion", "name": "Ratio & Proportion" },
+      { "id": "1-geometry", "name": "Geometry & Measures" },
+      { "id": "1-probability", "name": "Probability" },
+      { "id": "1-statistics", "name": "Statistics" }
     ]
   },
+
   {
     "id": "gcse",
     "name": "GCSE Maths",
     "order": 2,
     "topics": [
-      { "id": "number", "name": "Number" },
-      { "id": "algebra", "name": "Algebra" },
-      { "id": "ratio-proportion", "name": "Ratio, Proportion & Rates of Change" },
-      { "id": "geometry", "name": "Geometry & Measures" },
-      { "id": "probability", "name": "Probability" },
-      { "id": "statistics", "name": "Statistics" }
+      { "id": "2-number", "name": "Number" },
+      { "id": "2-algebra", "name": "Algebra" },
+      { "id": "2-ratio-proportion", "name": "Ratio, Proportion & Rates" },
+      { "id": "2-geometry", "name": "Geometry & Measures" },
+      { "id": "2-probability", "name": "Probability" },
+      { "id": "2-statistics", "name": "Statistics" }
     ]
   },
+
   {
     "id": "gcse-further",
     "name": "GCSE Further Maths",
     "order": 3,
     "topics": [
-      { "id": "number", "name": "Number" },
-      { "id": "algebra", "name": "Algebra" },
-      { "id": "coordinate-geometry", "name": "Coordinate Geometry" },
-      { "id": "calculus", "name": "Calculus" },
-      { "id": "matrices", "name": "Matrix Transformations" },
-      { "id": "geometry", "name": "Geometry" }
+      { "id": "3-number", "name": "Number" },
+      { "id": "3-algebra", "name": "Algebra" },
+      { "id": "3-coordinate-geometry", "name": "Coordinate Geometry" },
+      { "id": "3-calculus", "name": "Calculus" },
+      { "id": "3-matrices", "name": "Matrix Transformations" },
+      { "id": "3-geometry", "name": "Geometry" }
     ]
   },
+  
   {
     "id": "a-level",
     "name": "A-Level Maths",
     "order": 4,
     "topics": [
-      { "id": "pure", "name": "Pure" },
-      { "id": "statistics", "name": "Statistics" },
-      { "id": "mechanics", "name": "Mechanics" }
+      {
+        "id": "4-pure",
+        "name": "Pure",
+        "subtopics": [
+          { "id": "4-algebraic-expressions-methods", "name": "Algebraic Expressions, Methods & Proofs" },
+          { "id": "4-quadratics", "name": "Quadratics" },
+          { "id": "4-equations-inequalities", "name": "Equations & Inequalities" },
+          { "id": "4-graphs-transformations", "name": "Graphs & Transformations" },
+          { "id": "4-straight-lines", "name": "Straight Lines" },
+          { "id": "4-circles", "name": "Circles" },
+          { "id": "4-binomial", "name": "Binomial Expansion" },
+          { "id": "4-trig-ratios", "name": "Trigonometric Ratios" },
+          { "id": "4-trig-identities-equations", "name": "Trigonometric Identities & Equations" },
+          { "id": "4-vectors", "name": "Vectors" },
+          { "id": "4-differentiation", "name": "Differentiation" },
+          { "id": "4-integration", "name": "Integration" },
+          { "id": "4-exponentials-logarithms", "name": "Exponentials & Logarithms" },
+          { "id": "4-functions-graphs", "name": "Functions & Graphs" },
+          { "id": "4-sequences-series", "name": "Sequences & Series" },
+          { "id": "4-radians", "name": "Radians" },
+          { "id": "4-trig-functions", "name": "Trigonometric Functions" },
+          { "id": "4-trig-modelling", "name": "Trigonometry & Modelling" },
+          { "id": "4-parametrics", "name": "Parametric Equations" },
+          { "id": "4-numerical-methods", "name": "Numerical Methods" }
+        ]
+      },
+      { 
+        "id": "4-statistics", 
+        "name": "Statistics", 
+        "subtopics": [
+          { "id": "4-data-collection", "name": "Data Collection" },
+          { "id": "4-location-spread", "name": "Measures of Location & Spread" },
+          { "id": "4-data-rep", "name": "Data Representations" },
+          { "id": "4-correlation", "name": "Correlation" },
+          { "id": "4-probability", "name": "Probability" },
+          { "id": "4-stats-distributions", "name": "Statistical Distributions" },
+          { "id": "4-hypothesis-tests", "name": "Hypothesis Testing" },
+          { "id": "4-regression-correlation-hypothesis-tests", "name": "Regression, Correlation & Hypothesis Testing" },
+          { "id": "4-conditional-probability", "name": "Conditional Probability" },
+          { "id": "4-normal-distribution", "name": "Normal Distribution" }
+        ]
+      },
+      {
+        "id": "4-mechanics",
+        "name": "Mechanics",
+        "subtopics": [
+          { "id": "4-modelling", "name": "Modelling In Mechanics" },
+          { "id": "4-constant-acceleration", "name": "Constant Acceleration" },
+          { "id": "4-forces-motion", "name": "Forces & Motion" },
+          { "id": "4-variable-acceleration", "name": "Variable Acceleration" },
+          { "id": "4-moments", "name": "Moments" },
+          { "id": "4-forces-friction", "name": "Forces & Friction" },
+          { "id": "4-projectiles", "name": "Projectiles" },
+          { "id": "4-applications-forces", "name": "Applications of Forces" },
+          { "id": "4-further-kinematics", "name": "Further Kinematics" }
+        ]
+      }
     ]
   },
+
   {
     "id": "a-level-further",
     "name": "A-Level Further Maths",
     "order": 5,
     "topics": [
-      { "id": "core-pure", "name": "Core Pure" },
-      { "id": "further-pure", "name": "Further Pure" },
-      { "id": "further-statistics", "name": "Further Statistics" },
-      { "id": "further-mechanics", "name": "Further Mechanics" },
-      { "id": "decision", "name": "Decision Maths" }
+      { 
+        "id": "5-core-pure", 
+        "name": "Core Pure",
+        "subtopics": [
+          { "id": "5-complex-numbers", "name": "Complex Numbers" },
+          { "id": "5-argand-diagrams", "name": "Argand Diagrams" },
+          { "id": "5-series", "name": "Series" },
+          { "id": "5-roots", "name": "Roots of Polynomials" },
+          { "id": "5-volumes-revolution", "name": "Volumes of Revolution" },
+          { "id": "5-matrices", "name": "Matrices" },
+          { "id": "5-linear-transformations", "name": "Linear Transformations" },
+          { "id": "5-induction", "name": "Proof By Induction" },
+          { "id": "5-vectors", "name": "Vectors" },
+          { "id": "5-calculus", "name": "Methods In Calculus" },
+          { "id": "5-polar", "name": "Polar Coordinates" },
+          { "id": "5-hyperbolic-functions", "name": "Hyperbolic Functions" },
+          { "id": "5-diff-eqs-methods", "name": "Methods In Differential Equations" },
+          { "id": "5-diff-eqs-models", "name": "Modelling With Differential Equations" }
+        ]
+      },
+      { 
+        "id": "5-further-statistics", 
+        "name": "Further Statistics",
+        "subtopics": [
+          { "id": "5-drv", "name": "Discrete Random Variables" },
+          { "id": "5-poisson", "name": "Poisson Distribution" },
+          { "id": "5-geo-negative-binomial", "name": "Geometric & Negative Binomial Distributions" },
+          { "id": "5-hypothesis-tests", "name": "Hypothesis Testing" },
+          { "id": "5-clt", "name": "Central Limit Theorem" },
+          { "id": "5-chi-squared", "name": "Chi-Squared Tests" },
+          { "id": "5-pgf", "name": "Probability Generating Functions" },
+          { "id": "5-quality-of-tests", "name": "Quality of Tests" }
+        ] 
+      },
+      { 
+        "id": "5-further-mechanics", 
+        "name": "Further Mechanics",
+        "subtopics": [
+          { "id": "5-momentum-impulse", "name": "Momentum & Impulse" },
+          { "id": "5-wep", "name": "Work, Energy & Power" },
+          { "id": "5-elastics", "name": "Elastic Strings & Springs" },
+          { "id": "5-1d-elastic-collisions", "name": "Elastic Collisions In 1D" },
+          { "id": "5-2d-elastic-collisions", "name": "Elastic Collisions In 2D" }
+        ]
+      }
     ]
   },
+
   {
     "id": "sat",
     "name": "SAT Math",
     "order": 6,
     "topics": [
-      { "id": "algebra", "name": "Algebra" },
-      { "id": "advanced-math", "name": "Advanced Math" },
-      { "id": "data-analysis", "name": "Problem-Solving & Data Analysis" },
-      { "id": "geometry-trigonometry", "name": "Geometry & Trigonometry" }
+      { "id": "6-algebra", "name": "Algebra" },
+      { "id": "6-advanced-math", "name": "Advanced Math" },
+      { "id": "6-data-analysis", "name": "Problem-Solving & Data Analysis" },
+      { "id": "6-geometry-trigonometry", "name": "Geometry & Trigonometry" }
     ]
   },
+
   {
     "id": "computer-science",
     "name": "Computer Science",
     "order": 7,
     "topics": [
-      { "id": "logic", "name": "Logic" },
-      { "id": "binary", "name": "Binary & Number Bases" },
-      { "id": "data-structures", "name": "Data Structures" },
-      { "id": "discrete-maths", "name": "Discrete Maths" }
+      { "id": "7-binary", "name": "Binary & Number Bases" },
+      { "id": "7-logic", "name": "Logic" },
+      { "id": "7-data-structures", "name": "Data Structures" },
+      { "id": "7-discrete-maths", "name": "Discrete Maths" }
+    ]
+  },
+
+  {
+    "id": "other",
+    "name": "Other",
+    "order": 8,
+    "topics": [
+      { "id": "8-specials", "name": "Specials" },
+      { "id": "8-riddles", "name": "Riddles & Puzzles" }
     ]
   }
 ]
