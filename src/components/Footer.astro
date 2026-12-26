@@ -2,7 +2,7 @@
 // The footer shown at the bottom of every page.
 import { Image } from 'astro:assets';
 import yuzer from '../assets/mascot/yuzer.png';
-import { site, nav } from '../data/site';
+import { site, footerNav } from '../data/site';
 
 const year = new Date().getFullYear();
 ---
@@ -13,7 +13,7 @@ const year = new Date().getFullYear();
 
     <nav aria-label="Footer" class="footer-nav">
         <ul>
-            {nav.map((item) => (<li><a href={item.href}>{item.label}</a></li>))}    {/* Go through the menu items, turn them into links */}
+            {footerNav.map((item) => (<li><a href={item.href}>{item.label}</a></li>))}    {/* Go through the menu items, turn them into links */}
         </ul>
     </nav>
 

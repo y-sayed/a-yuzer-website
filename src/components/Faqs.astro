@@ -1,0 +1,70 @@
+---
+// "FAQs": common questions that open and close when clicked. The questions live in src/data/faqs.ts.
+// id="faqs" lets links jump straight here, e.g. /contact#faqs from the footer.
+import { faqs } from '../data/faqs';
+---
+
+<section class="section container" id="faqs">
+  <h2 class="section-title">FAQs</h2>
+
+  {/* <details> is built into HTML: clicking its <summary> opens and closes it, no JavaScript needed */}
+  <div class="faq-list">
+    {faqs.map((faq) => (
+      <details class="faq">
+        <summary>{faq.question}</summary>
+        <p>{faq.answer}</p>
+      </details>
+    ))}
+  </div>
+</section>
+
+<style>
+  .faq-list {
+    max-width: 46rem;                /* same reading width as the About page */
+    margin: var(--space-8) auto 0;   /* "auto" left and right = centred */
+  }
+
+  .faq {
+    border-bottom: 2px solid var(--colour-ice);
+  }
+
+  /* The question: the part you click */
+  summary {
+    display: flex;
+    justify-content: space-between;   /* question on the left, + on the right */
+    align-items: center;
+    gap: var(--space-4);
+    padding: var(--space-4) 0;
+    font-weight: 700;
+    font-size: var(--text-lg);
+    cursor: pointer;
+    list-style: none;                 /* hide the browser's own triangle */
+  }
+
+  summary::-webkit-details-marker {
+    display: none;                    /* hide the triangle in Safari too */
+  }
+
+  /* Our own + sign, which turns into a − when the answer is open */
+  summary::after {
+    content: '+';
+    flex-shrink: 0;
+    color: var(--accent);
+    font-size: 1.5em;
+    line-height: 1;
+  }
+
+  .faq[open] summary::after {
+    content: '−';
+  }
+
+  summary:hover {
+    color: var(--accent);
+  }
+
+  /* The answer */
+  .faq p {
+    margin: 0 0 var(--space-4);
+    color: var(--text-muted);
+  }
+</style>

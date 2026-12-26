@@ -2,6 +2,11 @@
 import { defineConfig, fontProviders } from 'astro/config';
 
 import cloudflare from '@astrojs/cloudflare';
+import mdx from '@astrojs/mdx';
+import { unified } from '@astrojs/markdown-remark';
+import remarkMath from 'remark-math';
+import rehypeKatex from 'rehype-katex';
+import rehypeCaptions from './src/lib/rehype-captions.mjs';
 
 // https://astro.build/config
 export default defineConfig({
@@ -11,6 +16,19 @@ export default defineConfig({
     // Optimise images once, at build time, instead of on every request.
     imageService: 'compile',
   }),
+
+  // MDX = Markdown plus components, used for blog posts.
+  integrations: [mdx()],
+
+  // How Markdown and MDX are turned into HTML:
+  //   remarkMath + rehypeKatex: $x^2$ and $$...$$ become typeset maths when the site builds
+  //   rehypeCaptions: ![description](./image.png "Caption") gets a caption underneath
+  markdown: {
+    processor: unified({
+      remarkPlugins: [remarkMath],
+      rehypePlugins: [rehypeKatex, rehypeCaptions],
+    }),
+  },
 
   // Fonts are downloaded at build time and served from our own domain,
   // so visitors' browsers never contact Google.

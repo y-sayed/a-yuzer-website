@@ -3,17 +3,17 @@
 const leftArrow = '⇠';
 const rightArrow = '⇢';
 
-// The reviews [To add a review, copy a line and change it. Each id must be unique]
+// The reviews 
+// [For a before-and-after message, use 'before' and 'after' instead of 'quote' (like the first one)]
 const testimonials = [
-  { id: 'one', quote: 'QUOTE 1 GOES HERE', name: 'USERNAME', source: 'TikTok' },
-  { id: 'two', quote: 'QUOTE 2 GOES HERE', name: 'USERNAME', source: 'TikTok' },
-  { id: 'three', quote: 'QUOTE 3 GOES HERE', name: 'USERNAME', source: 'TikTok' },
-  { id: 'four', quote: 'QUOTE 4 GOES HERE', name: 'USERNAME', source: 'YouTube' },
-  { id: 'five', quote: 'QUOTE 5 GOES HERE', name: 'USERNAME', source: 'TikTok' },
+  { before: 'Done past papers today and only getting half marks', after: 'Bro you saved me thank you so much, genuinely think I got full marks on mechanics because of you.', name: 'A-Level Student', source: 'TikTok' },
+  { quote: 'Maths was hard for me, probably the hardest subject I did, and I think part of it was just translating the questions into approachable steps and you explained it perfectly.', name: 'GCSE Student', source: 'TikTok' },
+  { quote: "Thank you so much for helping me with maths during exam szn — it was rocky but your lives honestly made all the difference. Today's mechanics paper was beautiful and I was just talking everything out in my head as if I were you talking us through it on live. You have gained one loyal follower.", name: 'A-Level Student', source: 'TikTok' },
+  { quote: 'I LOVE YOU', name: 'Several Live Viewers', source: 'TikTok Live' },
 ];
 
 // To make the row loop forever: a copy of the last review goes before the first,
-// and a copy of the first goes after the last.  [5, 1, 2, 3, 4, 5, 1]
+// and a copy of the first goes after the last.  [4, 1, 2, 3, 4, 1]
 const loop = [testimonials[testimonials.length - 1], ...testimonials, testimonials[0]];
 ---
 
@@ -26,8 +26,16 @@ const loop = [testimonials[testimonials.length - 1], ...testimonials, testimonia
         The two copies are hidden from screen readers, so each review is only read out once. */}
     <ul class="track">
       {loop.map((item, index) => (<li class="slide" aria-hidden={index === 0 || index === loop.length - 1 ? 'true' : undefined}>
+                                    {/* A before-and-after review shows two labelled quotes; any other shows one */}
                                     <blockquote>
-                                      <p class="quote">“{item.quote}”</p>
+                                      {item.before ? (
+                                        <>
+                                          <p class="quote"><span class="label">Before:</span> “{item.before}”</p>
+                                          <p class="quote"><span class="label">After:</span> “{item.after}”</p>
+                                        </>
+                                      ) : (
+                                        <p class="quote">“{item.quote}”</p>
+                                      )}
                                     </blockquote>
                                     <p class="name">~ {item.name} ({item.source})</p>
                                   </li>))}
@@ -102,10 +110,21 @@ const loop = [testimonials[testimonials.length - 1], ...testimonials, testimonia
   .slide {
     flex: 0 0 100%;                  /* don't grow (0), don't shrink (0), always 100% wide */
     scroll-snap-align: center;       /* this is where scrolling stops */
-    padding: var(--space-12);         /* roomy sides, so the arrows never cover the quote */
+    padding: var(--space-8) var(--space-12);   /* less at the top and bottom; roomy sides, so the arrows never cover the quote */
     border-radius: var(--radius-lg);
     background: var(--bg-soft);
     text-align: center;
+    /* All slides are as tall as the longest one, so centre each quote up and down in its box */
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+  }
+
+  /* Phones: slimmer padding, so the text gets more width and the box stays shorter */
+  @media (max-width: 640px) {
+    .slide {
+      padding: var(--space-6) var(--space-8);
+    }
   }
 
   /* Remove the browser's default indent on quotes */
@@ -115,10 +134,16 @@ const loop = [testimonials[testimonials.length - 1], ...testimonials, testimonia
 
   .quote {
     font-family: var(--font-heading);
-    font-size: var(--text-xl);
+    font-size: clamp(1.25rem, 1.05rem + 0.8vw, 1.6rem);   /* a step smaller than --text-xl: grows with the screen, between these limits */
     line-height: 1.3;
-    max-width: 40rem;                /* stop lines getting too long to read */
+    max-width: 50rem;                /* wide enough for fewer lines, but not too long to read */
     margin: 0 auto var(--space-4);   /* "auto" left and right = centred */
+  }
+
+  /* The "Before:" and "After:" labels, outside the quote marks */
+  .label {
+    color: var(--accent);
+    font-weight: 700;
   }
 
   .name {

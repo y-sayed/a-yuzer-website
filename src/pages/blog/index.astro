@@ -1,0 +1,159 @@
+---
+// The blog library: every post as a clickable card (picture, date, title, subtitle, summary), newest first.
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import { Image } from 'astro:assets';
+import yuzerParty from '../../assets/mascot/yuzer-party.png';
+import { getPosts, postUrl, formatDate, readingTime } from '../../lib/blog';
+
+const posts = await getPosts();
+---
+
+<BaseLayout title="Blog" description="Revision tips, maths explanations and updates from A Yuzer." noindex={posts.length === 0}>
+  <section class="section container">
+    <h1>Blog</h1>
+    <p class="intro">Revision Tips + Maths Explanations + Updates.</p>
+
+    {posts.length > 0 ? (
+      <ul class="post-grid">
+        {posts.map((post) => (
+          <li>
+            <a class="post-card" href={postUrl(post)}>
+              {/* The post's cover picture, or the mascot if it doesn't have one */}
+              <div class="post-picture">
+                {post.data.cover ? (
+                  <Image src={post.data.cover} alt={post.data.coverAlt} width={640} />
+                ) : (
+                  <Image src={yuzerParty} alt="" height={140} densities={[1, 2]} class="mascot" />
+                )}
+              </div>
+
+              <div class="post-text">
+                <p class="post-meta">
+                  <time datetime={post.data.published.toISOString().slice(0, 10)}>{formatDate(post.data.published)}</time>
+                  {' · '}{readingTime(post)}
+                  {post.data.draft && <span class="draft">Draft</span>}
+                </p>
+                <h2>{post.data.title}</h2>
+                {post.data.subtitle && <p class="post-subtitle">{post.data.subtitle}</p>}
+                {post.data.description && <p class="post-summary">{post.data.description}</p>}
+              </div>
+            </a>
+          </li>
+        ))}
+      </ul>
+    ) : (
+      <div class="coming-soon">
+        <Image src={yuzerParty} alt="" height={200} densities={[1, 2]} />
+        <h2>Posts Coming Soon!</h2>
+        <p>Revision tips, exam season advice and updates are on the way...</p>
+        <a class="btn btn-primary" href="/videos">Watch The Videos In The Meantime</a>
+      </div>
+    )}
+  </section>
+</BaseLayout>
+
+<style>
+  .intro {
+    color: var(--text-muted);
+  }
+
+  /* Cards side by side, as many as fit (each at least 18rem wide) */
+  .post-grid {
+    list-style: none;
+    margin: var(--space-8) 0 0;
+    padding: 0;
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(min(100%, 18rem), 1fr));
+    gap: var(--space-8) var(--space-6);
+  }
+
+  .post-card {
+    display: flex;
+    flex-direction: column;
+    height: 100%;                    /* every card in a row is the same height */
+    overflow: hidden;
+    border-radius: var(--radius);
+    background: var(--bg);
+    box-shadow: var(--shadow);
+    text-decoration: none;
+    transition: transform 0.15s;
+  }
+
+  .post-card:hover {
+    transform: translateY(-3px);
+  }
+
+  .post-card:hover h2 {
+    text-decoration: underline;
+    text-decoration-color: var(--accent-2);
+  }
+
+  /* The picture: a 16:9 box, filled by the cover (cropped to fit) or showing the mascot */
+  .post-picture {
+    aspect-ratio: 16 / 9;
+    overflow: hidden;                /* stops a tall picture stretching the box */
+    display: grid;
+    place-items: center;
+    background: var(--bg-tint);
+  }
+
+  .post-picture :global(img) {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+  }
+
+  .post-picture :global(img.mascot) {
+    width: auto;
+    height: 70%;
+    object-fit: contain;
+  }
+
+  .post-text {
+    padding: var(--space-4) var(--space-6) var(--space-6);
+  }
+
+  .post-meta {
+    margin: 0 0 var(--space-2);
+    font-size: var(--text-sm);
+    color: var(--text-muted);
+  }
+
+  .draft {
+    margin-left: var(--space-2);
+    padding: 0.1rem 0.5rem;
+    border-radius: var(--radius-pill);
+    background: #f2994a;
+    color: var(--text);
+    font-weight: 700;
+  }
+
+  h2 {
+    margin: 0 0 var(--space-2);
+    font-size: var(--text-lg);
+    line-height: 1.25;
+  }
+
+  .post-subtitle {
+    margin: 0 0 var(--space-2);
+    font-weight: 700;
+    color: var(--text-muted);
+  }
+
+  .post-summary {
+    margin: 0;
+    color: var(--text-muted);
+  }
+
+  .coming-soon {
+    display: grid;
+    justify-items: center;
+    text-align: center;
+    margin-top: var(--space-8);
+  }
+
+  .coming-soon :global(img) {
+    width: auto;
+    height: 180px;
+  }
+</style>

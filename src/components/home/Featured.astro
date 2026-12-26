@@ -1,14 +1,16 @@
 ---
 // "Featured": a highlighted video and blog post, with a picture beside them.
 // The video is the one marked "featured: true" (or the newest, if none is).
-// The blog post is a placeholder until the blog exists.
+// The blog post is the newest one (or a "Coming soon" card until the first post goes live).
 import { Image } from 'astro:assets';
 import yuzerParty from '../../assets/mascot/yuzer-party.png';
 import { getVideos, videoUrl, sortedLevels } from '../../lib/videos';
+import { getPosts, postUrl, formatDate } from '../../lib/blog';
 
 const videos = await getVideos();
 const video = videos.find((v) => v.data.featured) ?? videos[0];
 const videoLevel = sortedLevels.find((l) => video.data.levels.includes(l.id));
+const post = (await getPosts())[0];   // undefined if there are no posts yet
 
 const featured = [
   {
@@ -17,12 +19,9 @@ const featured = [
     href: videoUrl(video),
     note: videoLevel?.name ?? 'Watch now',
   },
-  {
-    kind: 'Blog post',
-    title: 'Revision tips for exam season',
-    href: '/blog',
-    note: 'Coming soon',
-  },
+  post
+    ? { kind: 'Blog post', title: post.data.title, href: postUrl(post), note: formatDate(post.data.published) }
+    : { kind: 'Blog post', title: 'Revision tips for exam season', href: '/blog', note: 'Coming soon' },
 ];
 ---
 

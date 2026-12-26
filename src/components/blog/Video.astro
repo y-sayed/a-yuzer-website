@@ -1,0 +1,30 @@
+---
+// In a blog post:  <Video youtubeId="gMYziyZ69BM" />
+// Embeds a YouTube video with the site's click-to-play player.
+// If it's one of your own videos, its title and shape (portrait or landscape) are filled in automatically.
+import VideoPlayer from '../VideoPlayer.astro';
+import { getVideos } from '../../lib/videos';
+
+interface Props {
+  youtubeId: string;
+  title?: string;        // only needed for videos that aren't on this site
+  vertical?: boolean;    // only needed for portrait videos that aren't on this site
+}
+
+const { youtubeId, title, vertical } = Astro.props;
+const siteVideo = (await getVideos()).find((video) => video.data.youtubeId === youtubeId);
+---
+
+<div class="post-video">
+  {siteVideo ? (
+    <VideoPlayer video={siteVideo} />
+  ) : (
+    <VideoPlayer youtubeId={youtubeId} title={title} vertical={vertical} />
+  )}
+</div>
+
+<style>
+  .post-video {
+    margin-block: var(--space-8);
+  }
+</style>

@@ -1,5 +1,5 @@
-// Content collections: the shape every video entry must have.
-// Astro checks each file in src/content/videos/ against this when the site builds,
+// Content collections: the shape every video and blog post must have.
+// Astro checks each file in src/content/ against this when the site builds,
 // and stops with a clear message if something is missing or misspelt.
 
 import { defineCollection } from 'astro:content';
@@ -62,4 +62,27 @@ const videos = defineCollection({
     }),
 });
 
-export const collections = { videos };
+// Blog posts: one folder per post in src/content/blog/, holding index.mdx and its images.
+// The folder name becomes the post's web address, e.g. /blog/welcome-to-the-blog
+const blog = defineCollection({
+  loader: glob({
+    pattern: '*/index.mdx',
+    base: './src/content/blog',
+    generateId: ({ entry }) => entry.replace('/index.mdx', ''),   // "my-post/index.mdx" -> "my-post"
+  }),
+
+  // "image" checks that a cover picture exists, and lets Astro shrink it for the web.
+  schema: ({ image }) =>
+    z.object({
+      title: z.string(),
+      subtitle: z.string().optional(),
+      published: z.coerce.date(),               // e.g. 2027-01-03 (you choose the date shown)
+      updated: z.coerce.date().optional(),      // shows "Updated ..." if you edit a post later
+      description: z.string().optional(),       // the summary on blog cards and in Google
+      cover: image().optional(),                // e.g. ./cover.png, in the post's folder
+      coverAlt: z.string().default(''),         // describes the cover for screen readers
+      draft: z.boolean().default(false),        // true = only shown in npm run dev, never on the live site
+    }),
+});
+
+export const collections = { videos, blog };

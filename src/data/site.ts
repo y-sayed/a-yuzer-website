@@ -21,3 +21,6 @@ export const nav = [
   { label: 'About', href: '/about' },
   { label: 'Contact', href: '/contact' },
 ];
+
+// Footer menu: the main menu, plus FAQs (which jumps to the FAQs under the Contact page's form).
+export const footerNav = nav.concat([{ label: 'FAQs', href: '/contact#faqs' }]);

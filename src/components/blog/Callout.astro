@@ -1,0 +1,67 @@
+---
+// In a blog post:
+//   <Callout type="tip" title="Remember">
+//   Anything here: text, **bold**, $maths$, lists...
+//   </Callout>
+// Types: tip, example, warning, definition. Each has its own colour and label. The title is optional.
+
+interface Props {
+  type?: 'tip' | 'example' | 'warning' | 'definition';
+  title?: string;
+}
+
+const { type = 'tip', title } = Astro.props;
+
+const labels = {
+  tip: 'Tip',
+  example: 'Example',
+  warning: 'Watch out',
+  definition: 'Definition',
+};
+---
+
+<aside class:list={['callout', type]}>
+  <p class="callout-title">
+    <span class="callout-label">{labels[type]}</span>
+    {title && <span>{title}</span>}
+  </p>
+  <div class="callout-body">
+    <slot />   {/* the text you write between <Callout> and </Callout> goes here */}
+  </div>
+</aside>
+
+<style>
+  .callout {
+    --callout-colour: var(--colour-blue);
+    margin-block: var(--space-8);
+    padding: var(--space-4) var(--space-6);
+    border-left: 6px solid var(--callout-colour);
+    border-radius: var(--radius-sm);
+    background: var(--bg-soft);
+  }
+
+  /* Each type only changes the colour */
+  .tip { --callout-colour: var(--colour-turquoise); }
+  .example { --callout-colour: var(--colour-blue); }
+  .warning { --callout-colour: #f2994a; }   /* orange */
+  .definition { --callout-colour: var(--colour-navy); }
+
+  .callout-title {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--space-2);
+    margin: 0 0 var(--space-2);
+    font-weight: 700;
+  }
+
+  /* The label stays dark for easy reading; the coloured bar on the left shows the type */
+  .callout-label {
+    color: var(--text);
+    text-transform: uppercase;
+    letter-spacing: 0.06em;
+  }
+
+  /* No extra gap above the first line or below the last */
+  .callout-body > :global(:first-child) { margin-top: 0; }
+  .callout-body > :global(:last-child) { margin-bottom: 0; }
+</style>

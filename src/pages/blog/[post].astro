@@ -1,0 +1,215 @@
+---
+// One page per blog post, e.g. /blog/welcome-to-the-blog. [post] is filled in from getStaticPaths below.
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import { Image } from 'astro:assets';
+import { render } from 'astro:content';
+import { getPosts, postUrl, formatDate, readingTime, postSummary, type Post } from '../../lib/blog';
+import Video from '../../components/blog/Video.astro';
+import PostVideoCard from '../../components/blog/PostVideoCard.astro';
+import Callout from '../../components/blog/Callout.astro';
+import 'katex/dist/katex.min.css';   // styles for the maths (stored on this site, not loaded from elsewhere)
+
+export async function getStaticPaths() {
+  const posts = await getPosts();   // newest first
+  return posts.map((post, index) => ({
+    params: { post: post.id },    // fills in [post] in the address
+    props: {
+      post: post,
+      newer: posts[index - 1],      // undefined for the newest post
+      older: posts[index + 1],      // undefined for the oldest post
+    },
+  }));
+}
+
+interface Props {
+  post: Post;
+  newer?: Post;
+  older?: Post;
+}
+
+const { post, newer, older } = Astro.props;
+const { title, subtitle, published, updated, cover, coverAlt } = post.data;
+const { Content } = await render(post);
+
+// The blocks you can use in a post without importing them. The name on the left is what you type.
+const blocks = { Video: Video, VideoCard: PostVideoCard, Callout: Callout };
+---
+
+<BaseLayout title={title} description={postSummary(post) ?? title + ': a post from A Yuzer.'}>
+  <article class="section container post">
+    <p class="crumbs"><a href="/blog">Blog</a></p>
+
+    <header class="post-header">
+      <h1>{title}</h1>
+      {subtitle && <p class="subtitle">{subtitle}</p>}
+      <p class="post-meta">
+        <time datetime={published.toISOString().slice(0, 10)}>{formatDate(published)}</time>
+        {' · '}{readingTime(post)}
+        {updated && <span> · Updated <time datetime={updated.toISOString().slice(0, 10)}>{formatDate(updated)}</time></span>}
+      </p>
+    </header>
+
+    {cover && <Image src={cover} alt={coverAlt} width={1200} class="cover" />}
+
+    {/* The post itself. "prose" styles everything you write: headings, lists, images, maths... */}
+    <div class="prose">
+      <Content components={blocks} />
+    </div>
+
+    {/* Links to the posts either side of this one: newer on the left, older on the right,
+        matching the blog page, where the newest posts come first */}
+    {(newer || older) && (
+      <nav class="post-nav" aria-label="More posts">
+        {newer ? <a href={postUrl(newer)}><span>← Newer</span>{newer.data.title}</a> : <span></span>}
+        {older && <a class="older" href={postUrl(older)}><span>Older →</span>{older.data.title}</a>}
+      </nav>
+    )}
+  </article>
+</BaseLayout>
+
+<style>
+  .post {
+    max-width: 46rem;                /* long text is easier to read in a narrower column */
+  }
+
+  .post-header h1 {
+    margin-bottom: var(--space-2);
+  }
+
+  .post-meta {
+    color: var(--text-muted);
+    font-size: var(--text-sm);
+  }
+
+  .post :global(.cover) {
+    width: 100%;
+    height: auto;
+    margin-block: var(--space-6);
+    border-radius: var(--radius);
+  }
+
+  /* ---- Everything written in the post ---- */
+  .prose {
+    margin-top: var(--space-8);
+    line-height: 1.7;
+  }
+
+  .prose :global(h2) {
+    margin-top: var(--space-12);
+    font-size: var(--text-xl);
+  }
+
+  .prose :global(h3) {
+    margin-top: var(--space-8);
+  }
+
+  .prose :global(ul),
+  .prose :global(ol) {
+    padding-left: var(--space-6);
+  }
+
+  .prose :global(li) {
+    margin-bottom: var(--space-2);
+  }
+
+  .prose :global(a) {
+    color: var(--accent);
+    font-weight: 700;
+  }
+
+  /* > quotes */
+  .prose :global(blockquote) {
+    margin: var(--space-6) 0;
+    padding-left: var(--space-4);
+    border-left: 4px solid var(--colour-ice);
+    color: var(--text-muted);
+    font-style: italic;
+  }
+
+  /* Images, with or without a caption */
+  .prose :global(img) {
+    display: block;
+    max-width: 100%;
+    height: auto;
+    margin-inline: auto;
+    border-radius: var(--radius-sm);
+  }
+
+  .prose :global(figure) {
+    margin: var(--space-8) 0;
+  }
+
+  .prose :global(figcaption) {
+    margin-top: var(--space-2);
+    text-align: center;
+    font-size: var(--text-sm);
+    color: var(--text-muted);
+  }
+
+  /* Tables */
+  .prose :global(table) {
+    width: 100%;
+    margin: var(--space-6) 0;
+    border-collapse: collapse;
+  }
+
+  .prose :global(th),
+  .prose :global(td) {
+    padding: var(--space-2) var(--space-3);
+    border-bottom: 1px solid var(--colour-ice);
+    text-align: left;
+  }
+
+  /* Code, written between backtick marks in a post */
+  .prose :global(code) {
+    padding: 0.1em 0.35em;
+    border-radius: var(--radius-sm);
+    background: var(--bg-soft);
+    font-size: 0.9em;
+  }
+
+  /* --- dividers */
+  .prose :global(hr) {
+    margin: var(--space-12) 0;
+    border: 0;
+    border-top: 2px solid var(--colour-ice);
+  }
+
+  /* Maths on its own line: scroll sideways on small screens instead of overflowing */
+  .prose :global(.katex-display) {
+    overflow-x: auto;
+    overflow-y: hidden;
+    padding-block: var(--space-2);
+  }
+
+  .prose :global(.katex) {
+    font-size: 1.1em;
+  }
+
+  /* ---- Older / newer links ---- */
+  .post-nav {
+    display: flex;
+    justify-content: space-between;
+    gap: var(--space-6);
+    margin-top: var(--space-16);
+    padding-top: var(--space-6);
+    border-top: 2px solid var(--colour-ice);
+  }
+
+  .post-nav a {
+    display: grid;
+    gap: var(--space-1);
+    max-width: 48%;
+    text-decoration: none;
+    font-weight: 700;
+  }
+
+  .post-nav a span {
+    font-size: var(--text-sm);
+    color: var(--text-muted);
+  }
+
+  .post-nav .older {
+    text-align: right;
+  }
+</style>

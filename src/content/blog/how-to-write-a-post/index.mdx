@@ -1,0 +1,144 @@
+---
+title: 'How to Write a Post'
+subtitle: 'A guide to every feature, kept as a draft'
+published: 2026-12-26
+description: 'Everything a post can do, with the code to copy. Only visible in npm run dev.'
+cover: ./example-picture.png
+coverAlt: 'The A Yuzer mascot looking unsure'
+draft: true
+---
+
+This post is a **draft**, so it only appears while you run `npm run dev`. It never goes on the live site. Open this file (`src/content/blog/how-to-write-a-post/index.mdx`) next to the page to see how each part is written.
+
+## Starting a new post
+
+1. Make a new folder in `src/content/blog/`. Its name becomes the web address, so use lowercase words and dashes: `exam-season-tips` gives `/blog/exam-season-tips`.
+2. Inside it, make a file called `index.mdx`.
+3. Copy the part between the two `---` lines from the top of this file, and change it.
+4. Put any pictures for the post in the same folder.
+
+The settings at the top:
+
+| Setting | Needed? | What it does |
+|---|---|---|
+| title | Yes | The heading, and the browser tab |
+| subtitle | No | A line under the title |
+| published | Yes | The date shown, e.g. 2027-01-03 |
+| updated | No | Adds "Updated ..." if you edit a post later |
+| description | No | The summary on the blog page and in Google |
+| cover | No | A picture for the blog card and the top of the post |
+| coverAlt | No | Describes the cover for people who can't see it |
+| draft | No | true = only visible in npm run dev |
+
+## Writing text
+
+Write normally. Leave an empty line between paragraphs.
+
+Use **bold** for important words and *italics* for a softer emphasis. Links look like this: [all the videos](/videos), or to another website: [the GCSE specification](https://qualifications.pearson.com).
+
+### A smaller heading
+
+Use ## for a section heading and ### for a smaller one inside it. (The single # is the post title, so don't use it.)
+
+- Bullet points start with a dash
+- Like this
+  - Indent with two spaces for a point inside a point
+
+1. Numbered lists start with a number
+2. The numbers don't have to be right: Markdown counts for you
+
+> A line starting with > becomes a quote.
+
+Three dashes on their own line make a divider:
+
+---
+
+## Maths
+
+Inline maths goes between single dollar signs: the solutions of $ax^2 + bx + c = 0$ are given by the quadratic formula.
+
+Maths on its own line goes between double dollar signs:
+
+$$
+x = \frac{-b \pm \sqrt{b^2 - 4ac}}{2a}
+$$
+
+A quick cheat sheet:
+
+| You type | You get |
+|---|---|
+| `x^2`, `x^{10}` | $x^2$, $x^{10}$ |
+| `x_1`, `a_{n+1}` | $x_1$, $a_{n+1}$ |
+| `\frac{a}{b}` | $\frac{a}{b}$ |
+| `\sqrt{x}`, `\sqrt[3]{x}` | $\sqrt{x}$, $\sqrt[3]{x}$ |
+| `\times`, `\div`, `\pm` | $\times$, $\div$, $\pm$ |
+| `\leq`, `\geq`, `\neq`, `\approx` | $\leq$, $\geq$, $\neq$, $\approx$ |
+| `\pi`, `\theta`, `\alpha`, `\mu`, `\sigma` | $\pi$, $\theta$, $\alpha$, $\mu$, $\sigma$ |
+| `\sin x`, `\cos x`, `\tan x`, `\ln x` | $\sin x$, $\cos x$, $\tan x$, $\ln x$ |
+| `\int_0^1 x \, dx` | $\int_0^1 x \, dx$ |
+| `\sum_{r=1}^{n} r` | $\sum_{r=1}^{n} r$ |
+| `\frac{dy}{dx}` | $\frac{dy}{dx}$ |
+| `\infty`, `\to` | $\infty$, $\to$ |
+| `\begin{pmatrix} 1 & 2 \\ 3 & 4 \end{pmatrix}` | $\begin{pmatrix} 1 & 2 \\ 3 & 4 \end{pmatrix}$ |
+
+Lines that line up on the equals sign:
+
+$$
+\begin{aligned}
+2x + 3 &= 11 \\
+2x &= 8 \\
+x &= 4
+\end{aligned}
+$$
+
+## Pictures
+
+Put the picture in the post's folder, then write:
+
+![The A Yuzer mascot looking unsure](./example-picture.png "Captions go in quotes after the file name.")
+
+The words in square brackets describe the picture for people who can't see it. The words in quotes become the caption underneath. Leave out the quotes for no caption:
+
+![The A Yuzer mascot looking unsure](./example-picture.png)
+
+Big photos are shrunk automatically, so you don't need to resize them first.
+
+## Videos
+
+Any YouTube video, using the code from its link (the part after watch?v=):
+
+<Video youtubeId="gMYziyZ69BM" />
+
+One of your videos as a card that links to its page. The name is its file name in `src/content/videos/`, without `.md`:
+
+<VideoCard name="completing-a-triple-venn-diagram-gcse-maths-and-a-level-math" />
+
+## Callouts
+
+Highlighted boxes for things that matter. The title is optional.
+
+<Callout type="tip" title="Check your answer">
+Substitute $x = 4$ back in: $2(4) + 3 = 11$. ✓
+</Callout>
+
+<Callout type="example">
+Expand $(x + 2)(x + 3)$ to get $x^2 + 5x + 6$.
+</Callout>
+
+<Callout type="warning" title="Common mistake">
+$(a + b)^2$ is **not** $a^2 + b^2$.
+</Callout>
+
+<Callout type="definition" title="Prime number">
+A whole number greater than 1 whose only factors are 1 and itself.
+</Callout>
+
+## Things to watch out for
+
+<Callout type="warning" title="Curly brackets and < signs">
+Outside of maths, curly brackets and the "less than" sign have special meanings in these files. In normal text write "less than" in words, or put it in maths: $x < 5$. Inside dollar signs, anything is fine.
+</Callout>
+
+- If the page shows an error after you save, the message names the line. It's usually a missing closing tag like `</Callout>`, or a curly bracket outside maths.
+- Every picture needs its description in the square brackets.
+- To hide a post that's live, set `draft: true`.

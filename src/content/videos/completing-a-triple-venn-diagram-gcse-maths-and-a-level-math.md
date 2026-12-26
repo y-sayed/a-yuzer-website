@@ -7,7 +7,7 @@ vertical: true
 levels: ["gcse", "a-level"]
 topics: ["2-statistics", "2-probability", "4-statistics"]
 subtopics: ["4-data-rep", "4-probability"]
-featured: false
+featured: true
 ---
 
 I’m going to show you my super simple trick to making sure you FULLY understand and ace those triple Venn Diagram questions, no matter how the questions phrase the sentences!!

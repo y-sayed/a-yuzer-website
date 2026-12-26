@@ -1,0 +1,29 @@
+---
+// In a blog post:  <VideoCard name="completing-a-triple-venn-diagram-gcse-maths-and-a-level-math" />
+// Shows one of your videos as a clickable card. "name" is the video's file name, without .md.
+import VideoCard from '../VideoCard.astro';
+import { getVideos } from '../../lib/videos';
+
+interface Props {
+  name: string;
+}
+
+const { name } = Astro.props;
+const video = (await getVideos()).find((v) => v.id === name);
+
+// A typo in the name stops the build with a clear message, instead of a missing card on the live site.
+if (!video) {
+  throw new Error('<VideoCard name="' + name + '" />: no video called "' + name + '" in src/content/videos/.');
+}
+---
+
+<div class="post-video-card">
+  <VideoCard video={video} />
+</div>
+
+<style>
+  .post-video-card {
+    max-width: 22rem;
+    margin-block: var(--space-8);
+  }
+</style>

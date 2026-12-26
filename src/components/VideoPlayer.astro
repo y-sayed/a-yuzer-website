@@ -2,14 +2,24 @@
 // Shows the video's thumbnail with a play button. The real YouTube player only
 // loads when it's clicked, which keeps pages fast, and uses YouTube's
 // privacy-enhanced address so no tracking cookies are set before then.
-import { thumbnailUrl, type Video } from '../lib/videos';
+// Use it with one of the site's videos:  <VideoPlayer video={video} />
+// or with any YouTube video:            <VideoPlayer youtubeId="abc123" title="..." />
+import type { Video } from '../lib/videos';
 
 interface Props {
-  video: Video;
+  video?: Video;
+  youtubeId?: string;
+  title?: string;
+  vertical?: boolean;
 }
 
+// Details come from the site video if there is one, otherwise from the other props.
 const { video } = Astro.props;
-const { youtubeId, tiktokId, vertical, title } = video.data;
+const youtubeId = video ? video.data.youtubeId : Astro.props.youtubeId;
+const tiktokId = video ? video.data.tiktokId : undefined;
+const title = video ? video.data.title : (Astro.props.title ?? 'YouTube video');
+const vertical = video ? video.data.vertical : (Astro.props.vertical ?? false);
+const thumbnail = 'https://i.ytimg.com/vi/' + youtubeId + '/hqdefault.jpg';
 ---
 
 <div class:list={['player', { vertical }]}>
@@ -21,7 +31,7 @@ const { youtubeId, tiktokId, vertical, title } = video.data;
       data-title={title}
       aria-label={'Play video: ' + title}
     >
-      <img src={thumbnailUrl(video)} alt="" width="480" height="360" />
+      <img src={thumbnail} alt="" width="480" height="360" />
       <svg class="play-icon" viewBox="0 0 68 48" width="68" height="48" aria-hidden="true">
         <rect width="68" height="48" rx="14" fill="#09336b" opacity="0.9" />
         <path d="M27 14l18 10-18 10z" fill="#fff" />
