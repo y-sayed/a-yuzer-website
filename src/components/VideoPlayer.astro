@@ -80,6 +80,13 @@ const thumbnail = 'https://i.ytimg.com/vi/' + youtubeId + '/hqdefault.jpg';
     margin-inline: auto;
   }
 
+  /* Phones: at most 65% of the screen's height, so the title shows underneath without scrolling far */
+  @media (max-width: 640px) {
+    .player.vertical {
+      width: min(100%, calc(65vh * 9 / 16));
+    }
+  }
+
   .play,
   .player :global(iframe) {
     position: absolute;

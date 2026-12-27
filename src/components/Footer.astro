@@ -57,10 +57,12 @@ const year = new Date().getFullYear();
         display: flex;
         flex-wrap: wrap;         /* wrap onto a new line if there isn't room */
         justify-content: center;
-        gap: var(--space-4) var(--space-8);   /* row gap, then column gap */
+        gap: var(--space-1) var(--space-8);   /* row gap (small, as the links have their own padding), then column gap */
     }
 
     a {
+        display: inline-block;
+        padding-block: var(--space-2);   /* taller tap area (at least 24px) without making the text bigger */
         text-decoration: none;
         font-weight: 700;
     }

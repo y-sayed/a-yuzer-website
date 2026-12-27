@@ -147,8 +147,11 @@ const blocks = { Video: Video, VideoCard: PostVideoCard, Callout: Callout };
   }
 
   /* Tables */
+  /* Wide tables scroll sideways on small screens instead of squashing */
   .prose :global(table) {
-    width: 100%;
+    display: block;
+    max-width: 100%;
+    overflow-x: auto;
     margin: var(--space-6) 0;
     border-collapse: collapse;
   }
@@ -182,8 +185,10 @@ const blocks = { Video: Video, VideoCard: PostVideoCard, Callout: Callout };
     padding-block: var(--space-2);
   }
 
+  /* Inline maths stays on one line, so a formula never splits in half */
   .prose :global(.katex) {
     font-size: 1.1em;
+    white-space: nowrap;
   }
 
   /* ---- Older / newer links ---- */

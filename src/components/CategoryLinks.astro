@@ -1,23 +1,48 @@
 ---
 // A row of pill-shaped links to categories: levels, topics or subtopics.
 // Use it like:  <CategoryLinks label="GCSE topics" links={[{ name: 'Algebra', href: '/videos/gcse/algebra' }]} />
+// Add  collapsible  to fold the links into a "Subtopics" panel on phones, that opens when tapped:
+//      <CategoryLinks label="Pure subtopics" links={links} collapsible buttonText="Subtopics" />
 // Shows nothing if the list is empty.
 
 interface Props {
   label: string;                             // read out by screen readers, e.g. "GCSE topics"
   links: { name: string; href: string }[];
+  collapsible?: boolean;                     // true = folded away on phones, always shown on bigger screens
+  buttonText?: string;                       // the words on the phone button, e.g. "Subtopics"
 }
 
-const { label, links } = Astro.props;
+const { label, links, collapsible = false, buttonText = 'Show all' } = Astro.props;
 ---
 
 {links.length > 0 && (
-  <nav class="category-links" aria-label={label}>
-    {links.map((link) => (
-      <a class="tag" href={link.href}>{link.name}</a>
-    ))}
-  </nav>
+  <div class:list={['category-wrap', { collapsible }]}>
+    {/* The phone-only button. aria-expanded tells screen readers whether the panel is open */}
+    {collapsible && (
+      <button class="panel-button" type="button" aria-expanded="false">
+        {buttonText} ({links.length}) <span class="chevron" aria-hidden="true">▾</span>
+      </button>
+    )}
+
+    <div class="panel">
+      <nav class="category-links" aria-label={label}>
+        {links.map((link) => (
+          <a class="tag" href={link.href}>{link.name}</a>
+        ))}
+      </nav>
+    </div>
+  </div>
 )}
+
+<script>
+  // Tapping the button opens or closes its panel (the CSS below does the sliding).
+  document.querySelectorAll<HTMLButtonElement>('.panel-button').forEach((button) => {
+    button.addEventListener('click', () => {
+      const isOpen = button.getAttribute('aria-expanded') === 'true';
+      button.setAttribute('aria-expanded', isOpen ? 'false' : 'true');
+    });
+  });
+</script>
 
 <style>
   .category-links {
@@ -32,5 +57,63 @@ const { label, links } = Astro.props;
 
   a:hover {
     background: var(--colour-sky);
+  }
+
+  /* The phone button: hidden on bigger screens */
+  .panel-button {
+    display: none;
+  }
+
+  /* ---- Phones and small screens only ---- */
+  @media (max-width: 640px) {
+    .collapsible .panel-button {
+      display: inline-flex;
+      align-items: center;
+      gap: var(--space-2);
+      min-height: 44px;
+      padding: var(--space-2) var(--space-4);
+      border: 2px solid var(--colour-navy);
+      border-radius: var(--radius-pill);
+      background: var(--colour-white);
+      color: var(--colour-navy);
+      font: inherit;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    /* The arrow flips when the panel is open */
+    .chevron {
+      transition: transform 0.3s;
+    }
+
+    .panel-button[aria-expanded='true'] .chevron {
+      transform: rotate(180deg);
+    }
+
+    /* The "uncurl": a grid row that grows from 0 to the panel's full height.
+       Because it really changes height, the videos below get pushed down rather than covered. */
+    .collapsible .panel {
+      display: grid;
+      grid-template-rows: 0fr;          /* closed: no height */
+      transition: grid-template-rows 0.3s ease;
+    }
+
+    .collapsible .panel-button[aria-expanded='true'] + .panel {
+      grid-template-rows: 1fr;          /* open: as tall as the links need */
+    }
+
+    .collapsible .category-links {
+      overflow: hidden;                 /* hide the links while the row is shrunk */
+      min-height: 0;
+      visibility: hidden;               /* closed links can't be reached with the Tab key either */
+      transition: visibility 0.3s;      /* ...but only once the closing slide has finished */
+    }
+
+    /* While open: visible, with a little space between the button and the links */
+    .collapsible .panel-button[aria-expanded='true'] + .panel .category-links {
+      padding-top: var(--space-3);
+      visibility: visible;
+      transition: visibility 0s;
+    }
   }
 </style>
